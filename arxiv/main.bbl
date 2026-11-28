@@ -1,0 +1,71 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adiprasito et~al.(2018)Adiprasito, Huh, and Katz]{ahk2018}
+Karim Adiprasito, June Huh, and Eric Katz.
+\newblock Hodge theory for combinatorial geometries.
+\newblock \emph{Annals of Mathematics}, 188\penalty0 (2):\penalty0 381--452,
+  2018.
+
+\bibitem[B{\'e}rczi et~al.(2026)B{\'e}rczi, Coron, Eur, and Li]{bcel2026}
+Gergely B{\'e}rczi, Basile Coron, Christopher Eur, and Shiyue Li.
+\newblock Chow and chain polynomials of matroids are not log-concave, 2026.
+
+\bibitem[Binder(2026{\natexlab{a}})]{binder2026matroid}
+Kyle Binder.
+\newblock The singular cohomology ring of a matroid, 2026{\natexlab{a}}.
+\newblock v2, March 2026.
+
+\bibitem[Binder(2026{\natexlab{b}})]{binder2026uniform}
+Kyle Binder.
+\newblock The singular cohomology ring of a uniform matroid: combinatorics and
+  {L}efschetz properties, 2026{\natexlab{b}}.
+
+\bibitem[Binder and Vecchi(2026)]{bv2026aug}
+Kyle Binder and Lorenzo Vecchi.
+\newblock Augmented singular cohomology, uniform matroids, and real-rootedness,
+  2026.
+
+\bibitem[Br{\"a}nd{\'e}n and Vecchi(2026)]{bv2026uniform}
+Petter Br{\"a}nd{\'e}n and Lorenzo Vecchi.
+\newblock Chow polynomials of uniform matroids are real-rooted.
+\newblock \emph{Combinatorial Theory}, 6\penalty0 (1):\penalty0 Paper No. 15,
+  11, 2026.
+
+\bibitem[Coron et~al.(2026)Coron, Ferroni, and Li]{cfl2026gal}
+Basile Coron, Luis Ferroni, and Shiyue Li.
+\newblock Matroid analogues of {G}al's conjecture and real-rootedness of {C}how
+  polynomials in low rank, 2026.
+\newblock Forthcoming; cited in arXiv:2610.17135 for real-rootedness of Chow
+  polynomials in rank at most 6.
+
+\bibitem[Cox et~al.(2011)Cox, Little, and Schenck]{cls2011}
+David~A. Cox, John~B. Little, and Henry~K. Schenck.
+\newblock \emph{Toric Varieties}, volume 124 of \emph{Graduate Studies in
+  Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2011.
+
+\bibitem[Feichtner and Yuzvinsky(2004)]{fy2004}
+Eva~Maria Feichtner and Sergey Yuzvinsky.
+\newblock Chow rings of toric varieties defined by atomic lattices.
+\newblock \emph{Inventiones Mathematicae}, 155\penalty0 (3):\penalty0 515--536,
+  2004.
+
+\bibitem[Ferroni et~al.(2024)Ferroni, Matherne, Stevens, and Vecchi]{fmsv2024}
+Luis Ferroni, Jacob~P. Matherne, Matthew Stevens, and Lorenzo Vecchi.
+\newblock Hilbert--{P}oincar{\'e} series of matroid {C}how rings and
+  intersection cohomology.
+\newblock \emph{Advances in Mathematics}, 449:\penalty0 109733, 2024.
+
+\bibitem[Franz(2021)]{franz2021}
+Matthias Franz.
+\newblock The cohomology rings of smooth toric varieties and quotients of
+  moment-angle complexes.
+\newblock \emph{Geometry \& Topology}, 25\penalty0 (4):\penalty0 2109--2144,
+  2021.
+
+\end{thebibliography}

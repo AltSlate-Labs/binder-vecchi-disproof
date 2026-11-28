@@ -1,0 +1,301 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\sfM}{\mathsf{M}}
+\newcommand{\sfN}{\mathsf{N}}
+\newcommand{\sfP}{\mathsf{P}}
+\newcommand{\sfT}{\mathsf{T}}
+\newcommand{\sfU}{\mathsf{U}}
+\newcommand{\sfY}{\mathsf{Y}}
+\newcommand{\uH}{\underline{\mathsf{H}}}
+\newcommand{\uSigma}{\underline{\Sigma}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbC}{\mathbb{C}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\HPoin}{\operatorname{HPoin}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\cone}{\operatorname{cone}}
+
+\title{\textbf{Refined Hodge--Poincar\'e Polynomials of Matroids Are Not Log-Concave}}
+\author{Dushyant Rajput\\[4pt]
+{\normalsize AltSlate Labs LLP}\\[2pt]
+{\small\texttt{dushyant@altslate.com}}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Binder and Vecchi (arXiv:2609.15946, Conjecture~1.5) conjectured that for every loopless matroid $\sfM$ of rank $r$ on $[n]$ and every $0 \le i \le n - r$, the $i$-th refined Hodge--Poincar\'e polynomial $\uH^i_{\sfM}(x)$ of the singular cohomology ring $H^\bullet(X_{\uSigma_{\sfM}})$ has only real zeros. Recently, B\'erczi, Coron, Eur, and Li (arXiv:2610.17135) disproved the $i = 0$ case (the Chow polynomial) by constructing matroids whose Chow polynomials fail log-concavity from the minimal possible rank $r = 7$. We disprove Conjecture~1.5 for every $i \ge 0$---and in fact show that $\uH^i_{\sfM}(x)$ fails log-concavity for every $i \ge 0$, both for connected loopless matroids and for simple matroids. First, combining Binder's parallel-extension factorization $\HPoin(X_{\uSigma_{\sfM}}) = (1 + wx)^p \HPoin(X_{\uSigma_{\sfM^s}})$ with truncations $\sfY_{r,q} = \Tr_r(\sfM_q \oplus \sfM_q \oplus \sfU_{1,1}^{\oplus (r-6)})$ of the affine Klein family $\sfM_q$, we obtain for every rank $r \ge 7$ and every $I \ge 0$ a single connected loopless matroid of rank $r$ whose refined Hodge--Poincar\'e polynomial fails log-concavity simultaneously for all $0 \le i \le I$. Second, to show that the failure is not merely an artifact of parallel elements, we derive an exact recursive formula for $\HPoin(X_{\uSigma_{\sfM_1 \oplus \sfM_2}})$ from Binder's building-set blow-up theorem and specialize it to $\sfM \oplus \sfU_{2,m}$. Its $m \to \infty$ asymptotics express the normalized limit of $\uH^i_{\sfM \oplus \sfU_{2,m}}(x)$ for every $i \ge 0$ purely in terms of the Chow polynomials of $\sfM \oplus \sfU_{1,1}$ and $\sfM \oplus \sfU_{1,1}^{\oplus 2}$. Applying this mechanism yields simple matroids of every rank $r \ge 9$ (starting explicitly with $\sfY_{7,113} \oplus \sfU_{2,m}$) that fail log-concavity simultaneously for all $0 \le i \le I$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a loopless matroid $\sfM$ of rank $r \ge 1$ on the ground set $[n] = \{1, \dots, n\}$, let $\uSigma_{\sfM} \subseteq N_{\underline{\sfM},\bbR} = \bbR^n / \bbR\bfone_{[n]}$ denote the Bergman fan of $\sfM$ (associated with the maximal building set on the lattice of flats $\calL(\sfM)$), and let $X_{\uSigma_{\sfM}}$ be the corresponding smooth quasi-projective toric variety over $\bbC$~\cite{fy2004,ahk2018}. The \emph{Chow ring} $A^\bullet(\sfM)$ of $\sfM$ embeds via the cycle class map into the even-degree singular cohomology of $X_{\uSigma_{\sfM}}$, and its Hilbert--Poincar\'e series is the \emph{Chow polynomial} $\uH_{\sfM}(x) = \sum_{j=0}^{r-1} \dim_\bbQ A^j(\sfM)\, x^j$~\cite{fmsv2024}.
+
+Binder~\cite{binder2026matroid} initiated the study of the full \emph{singular cohomology ring} $H^\bullet(X_{\uSigma_{\sfM}}; \bbQ)$, presenting it via Franz's theorem~\cite{franz2021} as the Koszul homology $H_\bullet(K(\bbQ[\uSigma_{\sfM}]))$ of the Stanley--Reisner ring $\bbQ[\uSigma_{\sfM}]$ over $\Sym(N_{\underline{\sfM},\bbQ}^\vee)$. Its mixed Hodge structure carries a weight filtration whose associated graded pieces satisfy
+\[
+\Gr^W_{2j} H^{2j-i}(X_{\uSigma_{\sfM}}; \bbQ) \cong H_i\bigl(K(\bbQ[\uSigma_{\sfM}])\bigr)_j
+\]
+and vanish outside $0 \le i \le n - r$~\cite[Theorem~6.6]{binder2026matroid}. Binder and Vecchi~\cite{bv2026aug} encode these Hodge numbers in the \emph{refined Hodge--Poincar\'e polynomials}
+\[
+\uH^i_{\sfM}(x) := \sum_{j} \dim_\bbQ H_i\bigl(K(\bbQ[\uSigma_{\sfM}])\bigr)_j \cdot x^{j-i} \qquad (0 \le i \le n - r),
+\]
+so that $\uH^0_{\sfM}(x) = \uH_{\sfM}(x)$ recovers the Chow polynomial, and the two-variable Hodge--Poincar\'e polynomial of~\cite{binder2026matroid} is
+\[
+\HPoin(X_{\uSigma_{\sfM}}; x, w) := \sum_{i,j} \dim_\bbQ \Gr^W_{2j} H^{2j-i}(X_{\uSigma_{\sfM}})\, w^i x^j = \sum_{i=0}^{n-r} (wx)^i\, \uH^i_{\sfM}(x).
+\]
+
+Extending Br\"and\'en and Vecchi's real-rootedness theorem for Chow polynomials of uniform matroids~\cite{bv2026uniform}, Binder and Vecchi proved that $\uH^i_{\sfU_{r,n}}(x)$ is real-rooted for all $1 \le r \le n$ and all $0 \le i \le n - r$~\cite[Theorem~1.4]{bv2026aug} (settling~\cite[Conjecture~5.8]{binder2026uniform}), and proposed the following general conjecture~\cite[Conjecture~1.5]{bv2026aug}.
+
+\begin{conjecture}[Binder--Vecchi]\label{conj:bv}
+For every loopless matroid $\sfM$ of rank $r$ on the ground set $[n]$ and for every $0 \le i \le n - r$, the refined Hodge--Poincar\'e polynomial $\uH^i_{\sfM}(x)$ has only real zeros.
+\end{conjecture}
+
+Since a polynomial with nonnegative coefficients and only real zeros is log-concave by Newton's inequalities, a failure of log-concavity immediately refutes real-rootedness. For $i = 0$, the real-rootedness of Chow polynomials was recently disproved by B\'erczi, Coron, Eur, and Li~\cite{bcel2026}, who constructed explicit families of matroids whose Chow polynomials fail log-concavity starting at the minimal possible rank $r = 7$ (every matroid of rank at most $6$ has a real-rooted Chow polynomial~\cite{cfl2026gal}).
+
+In this note, we show that Conjecture~\ref{conj:bv} fails for \emph{every} $i \ge 0$---already at the level of log-concavity---both for connected loopless matroids (starting at the sharp rank $r = 7$) and when restricted to \emph{simple} matroids (starting at rank $r = 9$).
+
+\begin{theorem}\label{thm:connected}
+For every integer $r \ge 7$ and every integer $I \ge 0$, there exists a connected loopless matroid $\sfM$ of rank $r$ such that the refined Hodge--Poincar\'e polynomial $\uH^i_{\sfM}(x)$ fails log-concavity (and hence is not real-rooted) simultaneously for all $0 \le i \le I$.
+\end{theorem}
+
+Because Theorem~\ref{thm:connected} relies on parallel extensions of a simple base matroid, it is natural to ask whether Conjecture~\ref{conj:bv} can be rescued for $i \ge 1$ by restricting to \emph{simple} matroids (no parallel elements). To answer this in the negative, we establish an exact direct-sum recursion for the Hodge--Poincar\'e polynomial of a Bergman fan and apply it to $\sfM \oplus \sfU_{2,m}$.
+
+\begin{theorem}\label{thm:directsum}
+Let $\sfM_1, \sfM_2$ be loopless matroids on ground sets $E_1, E_2$. Writing $P(\sfM) := \HPoin(X_{\uSigma_{\sfM}}; x, w)$ (with $P(\sfU_{0,0}) = 1$), we have
+\begin{equation}\label{eq:directsum}
+P(\sfM_1 \oplus \sfM_2) = (1+x)\, P(\sfM_1) P(\sfM_2) + x \sum_{\substack{\emptyset < F_1 \le E_1 \\ \emptyset < F_2 \le E_2 \\ (F_1, F_2) \neq (E_1, E_2)}} P(\sfM_1|_{F_1})\, P(\sfM_2|_{F_2})\, P\bigl((\sfM_1 / F_1) \oplus (\sfM_2 / F_2)\bigr).
+\end{equation}
+In particular, for any loopless matroid $\sfM$ on $E$ and every $m \ge 2$,
+\begin{equation}\label{eq:MU2m}
+P(\sfM \oplus \sfU_{2,m}) = P(\sfU_{2,m})\, P(\sfM \oplus \sfU_{1,1}) + m x (1 + wx)^{m-2}\, Q_{\sfM}(x, w),
+\end{equation}
+where $Q_{\sfM}(x, w) := P(\sfM) + \sum_{\emptyset < F < E} P(\sfM|_F)\, P\bigl((\sfM / F) \oplus \sfU_{1,1}\bigr)$. Consequently, the $m \to \infty$ limits of the refined Hodge--Poincar\'e polynomials depend solely on Chow polynomials:
+\begin{align}
+\lim_{m \to \infty} \frac{1}{m}\, \uH^0_{\sfM \oplus \sfU_{2,m}}(x) &= x\, Q_{\sfM}(x, 0) = \frac{1}{2}\Bigl(\uH^0_{\sfM \oplus \sfU_{1,1}^{\oplus 2}}(x) - (1+x)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)\Bigr), \label{eq:lim0}\\
+\lim_{m \to \infty} \frac{i!}{m^{i+1}}\, \uH^i_{\sfM \oplus \sfU_{2,m}}(x) &= x\, L_{\sfM}(x) = \frac{1}{2}\Bigl(\uH^0_{\sfM \oplus \sfU_{1,1}^{\oplus 2}}(x) - (1-x)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)\Bigr) \qquad (i \ge 1), \label{eq:limi}
+\end{align}
+where $L_{\sfM}(x) := \uH^0_{\sfM \oplus \sfU_{1,1}}(x) + Q_{\sfM}(x, 0)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:simple}
+For every integer $r \ge 9$ and every integer $I \ge 0$, there exists a simple loopless matroid $\sfN$ of rank $r$ such that $\uH^i_{\sfN}(x)$ fails log-concavity (and hence is not real-rooted) simultaneously for all $0 \le i \le I$. Explicitly, for $r = 9$ and any odd prime power $q \ge 113$, the simple matroid $\sfY_{7,q} \oplus \sfU_{2,m}$ has this property for all sufficiently large $m$ (and $q \ge 101$ already breaks log-concavity for all $1 \le i \le I$).
+\end{theorem}
+
+Every algebraic identity in Theorems~\ref{thm:connected}--\ref{thm:directsum} and every finite-field threshold in Theorem~\ref{thm:simple} is independently checked by exact rational Koszul homology and exact flag $f$-vector arithmetic in the accompanying dependency-free Python script \texttt{verify\_formulas.py} (runtime under $2$ seconds).
+
+\section{Parallel Extensions and Proof of Theorem~\ref{thm:connected}}\label{sec:parallel}
+
+We first recall how parallel elements act on the singular cohomology ring of a Bergman fan~\cite[Proposition~3.6]{binder2026matroid}. For any loopless matroid $\sfM_0$ on $[n]$ of rank $r$ and any integer $p \ge 0$, let $\sfM_0^{(p)}$ be the loopless matroid on $[n+p]$ obtained by adjoining $p$ elements $n+1, \dots, n+p$ parallel to a fixed element $1 \in [n]$. Note that $\sfM_0^{(p)}$ has the same rank $r$ as $\sfM_0$, and is connected whenever $\sfM_0$ is connected.
+
+\begin{lemma}[Parallel-extension factorization]\label{lem:parallel}
+For every loopless matroid $\sfM_0$ and every $p \ge 0$, there is an isomorphism of smooth toric varieties $X_{\uSigma_{\sfM_0^{(p)}}} \cong X_{\uSigma_{\sfM_0}} \times (\bbC^*)^p$, and hence
+\[
+\HPoin(X_{\uSigma_{\sfM_0^{(p)}}}; x, w) = (1 + wx)^p\, \HPoin(X_{\uSigma_{\sfM_0}}; x, w).
+\]
+Equivalently, for every $0 \le i \le n + p - r$,
+\[
+\uH^i_{\sfM_0^{(p)}}(x) = \sum_{t=0}^{\min(i,p)} \binom{p}{t}\, \uH^{i-t}_{\sfM_0}(x).
+\]
+\end{lemma}
+
+\begin{proof}
+The map $F \mapsto \widetilde{F}$ (adjoining $\{n+1, \dots, n+p\}$ if and only if $1 \in F$) is a poset isomorphism $\calL(\sfM_0) \cong \calL(\sfM_0^{(p)})$. Define $\bbZ$-linear maps $\iota : \bbZ^n \to \bbZ^{n+p}$ by $\iota(e_1) = e_1 + \sum_{s=1}^p e_{n+s}$ and $\iota(e_a) = e_a$ ($2 \le a \le n$), and $\pi : \bbZ^{n+p} \to \bbZ^n$ by $\pi(e_a) = e_a$ ($1 \le a \le n$) and $\pi(e_{n+s}) = 0$ ($1 \le s \le p$). Since $\iota(\bfone_{[n]}) = \bfone_{[n+p]}$ and $\pi(\bfone_{[n+p]}) = \bfone_{[n]}$, they descend to $\overline{\iota} : N_{\underline{\sfM}_0} \to N_{\underline{\sfM}_0^{(p)}}$ and $\overline{\pi} : N_{\underline{\sfM}_0^{(p)}} \to N_{\underline{\sfM}_0}$ satisfying $\overline{\pi} \circ \overline{\iota} = \mathrm{id}$, yielding a split $\bbZ$-lattice decomposition $N_{\underline{\sfM}_0^{(p)}} = \overline{\iota}(N_{\underline{\sfM}_0}) \oplus \bigoplus_{s=1}^p \bbZ\overline{e}_{n+s} \cong N_{\underline{\sfM}_0} \oplus \bbZ^p$. For every proper nonempty flat $F \in \calL(\sfM_0)$, one checks immediately that $\overline{\iota}(\overline{e}_F) = \overline{e}_{\widetilde{F}}$, so $\uSigma_{\sfM_0^{(p)}} = \uSigma_{\sfM_0} \times \{0\}$ as unimodular fans in $N_{\underline{\sfM}_0,\bbR} \oplus \bbR^p$. By functoriality of toric varieties for product fans~\cite[Proposition~3.1.14]{cls2011}, $X_{\uSigma_{\sfM_0^{(p)}}} \cong X_{\uSigma_{\sfM_0}} \times (\bbC^*)^p$. Since $H^1(\bbC^*; \bbQ) \cong \bbQ$ is pure of weight $2$ (contributing $wx$ to $\HPoin$), the K\"unneth formula yields $\HPoin(X_{\uSigma_{\sfM_0^{(p)}}}) = (1 + wx)^p \HPoin(X_{\uSigma_{\sfM_0}})$, recovering~\cite[Proposition~3.6]{binder2026matroid}. Extracting the coefficient of $(wx)^i$ gives the displayed binomial identity.
+\end{proof}
+
+\begin{corollary}[Asymptotic transfer of non-log-concavity]\label{cor:transfer}
+If $\sfM_0$ is a loopless matroid whose Chow polynomial $\uH^0_{\sfM_0}(x)$ is not log-concave, then for every fixed integer $I \ge 0$ and all sufficiently large $p$, the polynomial $\uH^i_{\sfM_0^{(p)}}(x)$ fails log-concavity (and hence is not real-rooted) simultaneously for all $0 \le i \le I$.
+\end{corollary}
+
+\begin{proof}
+For each fixed $0 \le i \le I$, dividing Lemma~\ref{lem:parallel} by $\binom{p}{i}$ gives
+\[
+\binom{p}{i}^{-1} \uH^i_{\sfM_0^{(p)}}(x) = \uH^0_{\sfM_0}(x) + \sum_{t=0}^{i-1} \frac{\binom{p}{t}}{\binom{p}{i}}\, \uH^{i-t}_{\sfM_0}(x) \xrightarrow{\ p \to \infty\ } \uH^0_{\sfM_0}(x)
+\]
+coefficientwise, because $\binom{p}{t}/\binom{p}{i} = O(p^{t-i}) \to 0$ for $t < i$. Since $\uH^0_{\sfM_0}(x)$ has some interior index $m$ with $c_m^2 < c_{m-1} c_{m+1}$, this strict inequality persists for $\uH^i_{\sfM_0^{(p)}}(x)$ for all sufficiently large $p$, and taking the maximum threshold over $0 \le i \le I$ yields simultaneous failure.
+\end{proof}
+
+To produce connected base matroids $\sfM_0$ of \emph{every} rank $r \ge 7$, we use the rank-$4$ affine Klein family $\sfM_q$ of B\'erczi, Coron, Eur, and Li~\cite[Section~4.1]{bcel2026}, defined for every odd prime power $q$. By~\cite[Corollary~4.11]{bcel2026} (with $m = (q^2 + 1)/2$ and $N_1 = q^4$, $N_2 = q^3(q^3 + q^2 + q + 1)$, $N_3 = q^2(q^2 + 1)(q^2 + q + 1)$), the flag $f$-vector $\alpha_{\sfM_q}(S)$ of $\sfM_q$ has the following exact asymptotic degrees in $q$ as $q \to \infty$:
+\begin{align*}
+\alpha_{\sfM_q}(\emptyset) &= 1, & \alpha_{\sfM_q}(\{1\}) &= \Theta(q^4), & \alpha_{\sfM_q}(\{2\}) &= \Theta(q^6),\\
+\alpha_{\sfM_q}(\{1,2\}) &= \Theta(q^7), & \alpha_{\sfM_q}(\{3\}) &= \tfrac{1}{8} q^8 + O(q^7), & \alpha_{\sfM_q}(\{1,3\}) &= \tfrac{3}{8} q^8 + O(q^7),\\
+\alpha_{\sfM_q}(\{2,3\}) &= \tfrac{7}{8} q^8 + O(q^7), & \alpha_{\sfM_q}(\{1,2,3\}) &= q^9 + O(q^8).
+\end{align*}
+
+For every integer $r \ge 7$ and every odd prime power $q$, define the rank-$r$ matroid
+\[
+\sfY_{r,q} := \Tr_r\bigl(\sfM_q \oplus \sfM_q \oplus \sfU_{1,1}^{\oplus (r-6)}\bigr),
+\]
+obtained by truncating the rank-$(r+2)$ simple matroid $\sfM_q \oplus \sfM_q \oplus \sfU_{1,1}^{\oplus (r-6)}$ twice to rank $r$. At $r = 7$, this is precisely the $3$-connected matroid of~\cite[Theorem~C(a)]{bcel2026}.
+
+\begin{lemma}\label{lem:Yrq}
+For every integer $r \ge 7$ and every odd prime power $q$, the matroid $\sfY_{r,q}$ is simple and connected of rank $r$. Moreover, writing $\uH^0_{\sfY_{r,q}}(x) = \sum_{j=0}^{r-1} H_j x^j$, we have $H_2^2 / (H_1 H_3) = O(q^{-2}) \to 0$ as $q \to \infty$. In particular, for every $r \ge 7$ and all sufficiently large odd prime powers $q$, the Chow polynomial $\uH^0_{\sfY_{r,q}}(x)$ is not log-concave.
+\end{lemma}
+
+\begin{proof}
+Let $\sfN := \sfM_q \oplus \sfM_q \oplus \sfU_{1,1}^{\oplus (r-6)}$, which is simple of rank $r + 2 \ge 9$. Truncating any simple matroid of rank $R \ge 4$ to rank $r \ge 3$ preserves all flats of rank $< r$, so $\sfY_{r,q} = \Tr_r(\sfN)$ is simple of rank $r$. Moreover, any nontrivial truncation $\sfT = \Tr_r(\sfN)$ ($1 \le r < \rk(\sfN)$) of a loopless matroid $\sfN$ is connected: if $E = A \sqcup B$ were a separation with $A, B \neq \emptyset$, then $\rk_{\sfT}(A) + \rk_{\sfT}(B) = r$ with $\rk_{\sfT}(A), \rk_{\sfT}(B) \ge 1$, forcing both to be strictly less than $r$; hence $\rk_{\sfN}(A) = \rk_{\sfT}(A)$ and $\rk_{\sfN}(B) = \rk_{\sfT}(B)$, contradicting $\rk_{\sfN}(A) + \rk_{\sfN}(B) \ge \rk_{\sfN}(E) > r$.
+
+By~\cite[Proposition~3.6]{fmsv2024} (see also~\cite[Equation~(6)]{bcel2026}), the Chow polynomial of any rank-$r$ matroid $\sfP$ is
+\[
+\uH^0_{\sfP}(x) = \sum_{S \subseteq [r-1]} \alpha_{\sfP}(S)\left(\prod_{t=1}^{|S|} x [d_t - 1]_x\right)[d_{|S|+1}]_x,
+\]
+where for $S = \{s_1 < \dots < s_k\}$ we set $s_0 = 0$, $s_{k+1} = r$, $d_t = s_t - s_{t-1}$, and $[d]_x = 1 + x + \dots + x^{d-1}$ (with $[0]_x = 0$). In particular, every chain $S$ contributing to $[x^j]\uH^0_{\sfP}(x)$ has length $|S| \le j$ and gaps $d_t \ge 2$ for $1 \le t \le |S|$.
+
+For $\sfP = \sfY_{r,q}$, the proper flats of $\sfY_{r,q}$ are precisely the flats of $\sfN$ of rank at most $r - 1$. A chain of length $k$ in $\calL(\sfY_{r,q})$ projects to chains of distinct proper flats of lengths $\le k$ in each $\sfM_q$ factor, together with a multichain in the fixed Boolean lattice $B_{r-6}$ (whose size depends only on $r$, not on $q$). From the $q$-degrees of $\alpha_{\sfM_q}$ recorded above:
+\begin{itemize}\itemsep 2pt
+\item Every proper chain of length $\le 2$ in $\calL(\sfM_q)$ has count $O(q^8)$. Hence every chain contributing to $H_1$ or $H_2$ has count $O(q^8 \cdot q^8) = O(q^{16})$, so $H_1 = O(q^{16})$ and $H_2 = O(q^{16})$.
+\item For $H_1$: the single-element chain $S = \{6\} \subseteq [r-1]$ (valid since $r \ge 7$) has $d_1 = 6 \ge 2$, so $H_1 \ge \alpha_{\sfY_{r,q}}(\{6\}) \ge \alpha_{\sfM_q}(\{3\})^2 = \frac{1}{64} q^{16} + O(q^{15})$.
+\item For $H_3$: the length-$3$ chain $S = \{2, 4, 6\} \subseteq [r-1]$ has gaps $d_1 = d_2 = d_3 = 2$ and $d_4 = r - 6 \ge 1$, so its weight contributes $+1$ to $[x^3]$. Counting diagonal chains $(F_1, G_1, \emptyset) < (F_2, G_2, \emptyset) < (F_3, G_3, \emptyset)$ with $\rk(F_t) = \rk(G_t) = t$ gives $H_3 \ge \alpha_{\sfY_{r,q}}(\{2,4,6\}) \ge \alpha_{\sfM_q}(\{1,2,3\})^2 = q^{18} + O(q^{17})$.
+\end{itemize}
+Consequently, $H_2^2 / (H_1 H_3) = O(q^{32}/(q^{16} \cdot q^{18})) = O(q^{-2}) \to 0$ as $q \to \infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:connected}]
+Given $r \ge 7$ and $I \ge 0$, choose an odd prime power $q$ large enough that $\uH^0_{\sfY_{r,q}}(x)$ is not log-concave (Lemma~\ref{lem:Yrq}). Applying Corollary~\ref{cor:transfer} to $\sfM_0 = \sfY_{r,q}$, the connected rank-$r$ loopless matroid $\sfY_{r,q}^{(p)}$ fails log-concavity of $\uH^i(x)$ simultaneously for all $0 \le i \le I$ for all sufficiently large $p$.
+\end{proof}
+
+\section{Exact Direct-Sum Formula and Proof of Theorem~\ref{thm:directsum}}\label{sec:directsum}
+
+To prove that non-log-concavity persists for \emph{simple} matroids, we compute the Hodge--Poincar\'e polynomial of a direct sum $\sfM_1 \oplus \sfM_2$ via building-set blow-ups~\cite{binder2026matroid}. Recall that a \emph{building set} $\calG \subseteq \calL(\sfM) \setminus \{\emptyset\}$ containing $E = [n]$ defines a unimodular Bergman fan $\uSigma_{\sfM,\calG}$, with the maximal building set $\calG_{\max} = \calL(\sfM) \setminus \{\emptyset\}$ recovering $\uSigma_{\sfM}$. When two building sets $\calG \subset \calH = \calG \cup \{Z\}$ differ by a single flat $Z$ with factors $\{F_1, \dots, F_s\} = \max \calG_{\le Z}$, the toric variety $X_{\uSigma_{\sfM,\calH}}$ is the blow-up of $X_{\uSigma_{\sfM,\calG}}$ along the torus-invariant subvariety $V(\tau)$ of the $s$-dimensional cone $\tau = \cone(\rho_{F_1}, \dots, \rho_{F_s})$. By~\cite[Theorem~9.2 and Corollary~A.10]{binder2026matroid} (the quasi-isomorphism $K_\bullet(\bbQ[\Sigma]) \oplus \bigoplus_{k=1}^{s-1} x_{\rho_\tau}^k K_\bullet(\bbQ[\St(\tau)]) \xrightarrow{\sim} K_\bullet(\bbQ[\Sigma^*(\tau)])$), each blow-up adds $\sum_{k=1}^{s-1} x^k = \frac{x - x^s}{1 - x}$ times the product Hodge--Poincar\'e polynomial of the star (note that the statement of~\cite[Theorem~9.2]{binder2026matroid} has a minor typographical $1 - x^s$ in place of $x - x^s$; its proof via Corollary~A.10 gives $\frac{x - x^s}{1 - x}$, which equals $x$ when $s = 2$):
+\[
+P(\sfM, \calH) = P(\sfM, \calG) + \frac{x - x^s}{1 - x} \left(\prod_{t=1}^s P(\sfM|_{F_t}, \calG_{F_t})\right) P(\sfM / Z, \calG^Z).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:directsum}]
+Let $\sfM = \sfM_1 \oplus \sfM_2$ on $E = E_1 \sqcup E_2$, so $\calL(\sfM) = \calL(\sfM_1) \times \calL(\sfM_2)$. Consider the \emph{product building set}
+\[
+\calG_0 := \bigl(\calL(\sfM_1) \setminus \{\emptyset\}\bigr) \cup \bigl(\calL(\sfM_2) \setminus \{\emptyset\}\bigr) \cup \{E\}.
+\]
+Its rays are $\rho_{F_1}$ ($\emptyset < F_1 < E_1$), $\rho_{F_2}$ ($\emptyset < F_2 < E_2$), together with $\rho_{E_1}$ and $\rho_{E_2}$ (which satisfy $\overline{e}_{E_1} = -\overline{e}_{E_2}$ in $N_{\underline{\sfM}} = \bbZ^{E_1 \sqcup E_2} / \bbZ\bfone_E$). Choosing $a_1 \in E_1$ and $a_2 \in E_2$, the elements $\{\overline{e}_t : t \in E_1 \setminus \{a_1\}\} \cup \{\overline{e}_s : s \in E_2 \setminus \{a_2\}\} \cup \{\overline{e}_{E_1}\}$ form a $\bbZ$-basis of $N_{\underline{\sfM}}$, giving a unimodular isomorphism $N_{\underline{\sfM}} \cong N_{\underline{\sfM}_1} \oplus N_{\underline{\sfM}_2} \oplus \bbZ$. A set of rays is $\calG_0$-nested if and only if its $E_1$-proper flats form a chain, its $E_2$-proper flats form a chain, and it contains at most one of $E_1, E_2$ (since $E_1 \vee E_2 = E \in \calG_0$). Hence $\uSigma_{\sfM,\calG_0} \cong \uSigma_{\sfM_1} \times \uSigma_{\sfM_2} \times \Sigma_{\bbP^1}$, so $X_{\uSigma_{\sfM,\calG_0}} \cong X_{\uSigma_{\sfM_1}} \times X_{\uSigma_{\sfM_2}} \times \bbP^1$ and $P(\sfM, \calG_0) = (1 + x) P(\sfM_1) P(\sfM_2)$.
+
+Now order all mixed proper flats $Z = F_1 \sqcup F_2$ ($\emptyset < F_1 \le E_1$, $\emptyset < F_2 \le E_2$, $Z \neq E$) in non-increasing order of rank $\rk(F_1) + \rk(F_2)$, and adjoin them one by one from $\calG_0$ to $\calG_{\max}$. At the step adding $Z = F_1 \sqcup F_2$ to a current set $\calG$:
+\begin{enumerate}\itemsep 2pt
+\item Every flat strictly above $Z$ is either $E$ or a mixed flat of strictly larger rank, hence is already in $\calG$; thus $\calG \cup \{Z\}$ is a building set and $\calG^Z = \calG_{\max}(\sfM / Z)$, where $\sfM / Z = (\sfM_1 / F_1) \oplus (\sfM_2 / F_2)$.
+\item No mixed flat strictly below $Z$ is in $\calG$ yet, so $\max \calG_{\le Z} = \{F_1, F_2\}$ ($s = 2$, blow-up factor $\frac{x - x^2}{1 - x} = x$), with $\calG_{F_1} = \calG_{\max}(\sfM_1|_{F_1})$ and $\calG_{F_2} = \calG_{\max}(\sfM_2|_{F_2})$.
+\end{enumerate}
+Summing the blow-up contributions over all mixed proper flats $Z$ proves~\eqref{eq:directsum}.
+
+Now set $\sfM_1 = \sfM$ and $\sfM_2 = \sfU_{2,m}$ ($m \ge 2$). The nonempty flats of $\sfU_{2,m}$ are the full ground set $E_2$ ($1$ choice, with restriction $\sfU_{2,m}$ and empty contraction $\sfU_{0,0}$) and the $m$ singletons $\{e\}$ (with restriction $\sfU_{1,1}$ and contraction $\sfU_{1,m-1}$). Grouping the mixed proper flats accordingly:
+\begin{itemize}\itemsep 2pt
+\item The base term $(1 + x) P(\sfM) P(\sfU_{2,m})$ plus the $F_2 = E_2$ terms give
+\[
+P(\sfU_{2,m})\left((1+x)\,P(\sfM) + x\sum_{\emptyset < F < E} P(\sfM|_F)\,P(\sfM/F)\right) = P(\sfU_{2,m})\,P(\sfM \oplus \sfU_{1,1}),
+\]
+where the equality in parentheses is~\eqref{eq:directsum} applied to $\sfM \oplus \sfU_{1,1}$.
+\item For each of the $m$ singletons $F_2 = \{e\}$, the contraction is $(\sfM / F_1) \oplus \sfU_{1,m-1} = \bigl((\sfM / F_1) \oplus \sfU_{1,1}\bigr)^{(m-2)}$ (and $\sfU_{1,m-1} = \sfU_{1,1}^{(m-2)}$ when $F_1 = E$). By Lemma~\ref{lem:parallel}, every such contraction contributes a common factor $(1 + wx)^{m-2}$, yielding $mx(1 + wx)^{m-2}\, Q_{\sfM}(x, w)$.
+\end{itemize}
+This proves~\eqref{eq:MU2m}. Evaluating at $w = 0$ (where $P(\sfU_{2,m})|_{w=0} = 1 + x$) gives
+\[
+\uH^0_{\sfM \oplus \sfU_{2,m}}(x) = (1 + x)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x) + m x\, Q_{\sfM}(x, 0).
+\]
+Setting $m = 2$ (where $\sfU_{2,2} = \sfU_{1,1}^{\oplus 2}$) solves for $x\, Q_{\sfM}(x, 0)$, giving~\eqref{eq:lim0}, and adding $x\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)$ gives the second equality in~\eqref{eq:limi}. Finally, for each fixed $i \ge 1$,~\cite[Lemma~6.2]{bv2026aug} gives
+\[
+\uH^i_{\sfU_{2,m}}(x) = x\sum_{\ell=1}^{m-i-1} (m-\ell)\binom{m-2-\ell}{i-1} = x\left(i\binom{m}{i+1} + \binom{m-1}{i+1}\right) = \frac{m^{i+1}}{i!}\,x + O(m^i),
+\]
+while $[(wx)^i]\bigl(mx(1 + wx)^{m-2}\bigr) = m\binom{m-2}{i} x = \frac{m^{i+1}}{i!}\,x + O(m^i)$, and all terms involving $[(wx)^{i-t}]$ for $t \ge 1$ are $O(m^{i+1-t}) = O(m^i)$. Dividing $\uH^i_{\sfM \oplus \sfU_{2,m}}(x)$ by $m^{i+1}/i!$ and letting $m \to \infty$ therefore yields $x\bigl(\uH^0_{\sfM \oplus \sfU_{1,1}}(x) + Q_{\sfM}(x, 0)\bigr) = x\, L_{\sfM}(x)$, establishing~\eqref{eq:limi}.
+\end{proof}
+
+\section{Simple Matroid Counterexamples and Proof of Theorem~\ref{thm:simple}}\label{sec:simple}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simple}]
+Fix $r \ge 9$, set $r_0 := r - 2 \ge 7$, and let $\sfM := \sfY_{r_0,q}$ for an odd prime power $q$. Then $\sfN_m := \sfM \oplus \sfU_{2,m}$ is a simple loopless matroid of rank $r_0 + 2 = r$ for every $m \ge 2$. Write $Q(x) := Q_{\sfM}(x, 0) = \sum_{j \ge 0} q_j x^j$ and $L(x) := L_{\sfM}(x) = \sum_{j \ge 0} \ell_j x^j$. We estimate the first three coefficients of both polynomials as $q \to \infty$:
+\begin{enumerate}\itemsep 2pt
+\item \emph{Constant terms ($q_0, \ell_0$).} Evaluating $Q_{\sfM}(x, 0)$ directly from its definition at $x = 0$ (since every Chow polynomial has constant term $1$) gives
+\[
+q_0 = 1 + \sum_{\emptyset < F < E} 1 = 1 + \sum_{a=1}^{r_0 - 1} W_a(\sfM), \qquad \ell_0 = 1 + q_0.
+\]
+Since $r_0 \ge 7$, $W_6(\sfM) \ge \alpha_{\sfM_q}(\{3\})^2 = \frac{1}{64} q^{16} + O(q^{15})$, so both $q_0$ and $\ell_0$ are $\Omega(q^{16})$ (and in fact $\Theta(q^{16})$).
+\item \emph{Linear terms ($q_1, \ell_1$).} By Theorem~\ref{thm:directsum},
+\[
+q_1 \le \ell_1 = [x^2]\bigl(x L(x)\bigr) \le \frac{1}{2}\Bigl([x^2]\uH^0_{\sfM \oplus B_2}(x) + [x^1]\uH^0_{\sfM \oplus B_1}(x)\Bigr),
+\]
+where $B_d = \sfU_{1,1}^{\oplus d}$. Every chain in $\calL(\sfM) \times \calL(B_d)$ contributing to $[x^1]$ or $[x^2]$ has length at most $2$, so its projections onto each $\sfM_q$ factor have length at most $2$ and count $O(q^8)$. Hence $q_1 \le \ell_1 = O(q^{16})$.
+\item \emph{Quadratic terms ($q_2, \ell_2$).} Every summand in the definitions of $L_{\sfM}$ and $Q_{\sfM}$ has nonnegative coefficients, and $\uH^0_{\sfP \oplus \sfU_{1,1}}(x) \ge \uH^0_{\sfP}(x)$ coefficientwise for every matroid $\sfP$ (by~\eqref{eq:directsum} with $\sfM_2 = \sfU_{1,1}$). Retaining only rank-$2$ flats $F = (F_1, G_1, \emptyset)$ with $\rk(F_1) = \rk(G_1) = 1$ in $\sfM = \sfY_{r_0,q}$ (and noting $\uH^0_{\sfM|_F}(0) = 1$), we obtain
+\[
+\ell_2 \ge q_2 \ge \sum_{\substack{F = (F_1, G_1, \emptyset) \\ \rk(F_1) = \rk(G_1) = 1}} [x^2]\,\uH^0_{\sfM / F}(x).
+\]
+In the contraction $\sfM / F$ (which has rank $r_0 - 2 \ge 5$), every chain $F < (F_2, G_2, \emptyset) < (F_3, G_3, \emptyset)$ with $\rk(F_t) = \rk(G_t) = t$ ($t = 2, 3$) has rank set $\{2, 4\} \subseteq [r_0 - 3]$, gaps $d_1 = d_2 = 2$, and final gap $d_3 = r_0 - 6 \ge 1$, contributing $+1$ to $[x^2]\uH^0_{\sfM / F}(x)$. Summing over all choices of $F_1 < F_2 < F_3$ and $G_1 < G_2 < G_3$ gives
+\[
+\ell_2 \ge q_2 \ge \alpha_{\sfM_q}(\{1,2,3\})^2 = q^{18} + O(q^{17}).
+\]
+\end{enumerate}
+Combining these three bounds yields
+\[
+\frac{q_1^2}{q_0 q_2} = O(q^{-2}) \to 0, \qquad \frac{\ell_1^2}{\ell_0 \ell_2} = O(q^{-2}) \to 0 \qquad (q \to \infty).
+\]
+Choose an odd prime power $q$ large enough that both ratios are strictly less than $1$. By Theorem~\ref{thm:directsum}, for fixed $I \ge 0$, as $m \to \infty$ the normalized polynomial $m^{-1}\uH^0_{\sfN_m}(x)$ converges to $x Q(x)$ and $(i!/m^{i+1})\uH^i_{\sfN_m}(x)$ converges to $x L(x)$ for every $1 \le i \le I$. Thus for all sufficiently large $m$, the simple rank-$r$ matroid $\sfN_m$ violates log-concavity at $x^2$ (hence fails real-rootedness) simultaneously for all $0 \le i \le I$.
+
+For the explicit rank-$9$ threshold, exact integer evaluation of $Q_{\sfY_{7,q}}(x, 0)$ and $L_{\sfY_{7,q}}(x)$ in \texttt{verify\_formulas.py} (Table~\ref{tab:ratios}) confirms that $L$ already fails log-concavity at $q = 101$ (minimum ratio $0.9652 < 1$ at index $5$), and both $q_1^2/(q_0 q_2)$ and $\ell_1^2/(\ell_0 \ell_2)$ drop below $1$ at $q = 113$.
+\end{proof}
+
+\begin{table}[!htb]\centering\small
+\begin{tabular}{@{}crrrrl@{}}
+\toprule
+$q$ & $H_2^2 / (H_1 H_3)$ ($\sfY_{7,q}$) & $q_1^2 / (q_0 q_2)$ & $\min_j \frac{q_j^2}{q_{j-1}q_{j+1}}$ & $\min_j \frac{\ell_j^2}{\ell_{j-1}\ell_{j+1}}$ & Status ($\sfY_{7,q} \oplus \sfU_{2,m}$) \\
+\midrule
+97  & \textbf{0.8764} & 1.3079 & 1.3079 & 1.0425 & connected rk $7$ fails ($i \ge 0$) \\
+\textbf{101} & \textbf{0.8090} & 1.2118 & 1.2118 & \textbf{0.9652} & simple rk $9$ fails ($i \ge 1$) \\
+\textbf{109} & \textbf{0.6955} & 1.0487 & 1.0487 & \textbf{0.8343} & simple rk $9$ fails ($i \ge 1$) \\
+\textbf{113} & \textbf{0.6476} & \textbf{0.9793} & \textbf{0.9793} & \textbf{0.7786} & simple rk $9$ fails (all $i \ge 0$) \\
+\textbf{127} & \textbf{0.5135} & \textbf{0.7835} & \textbf{0.7835} & \textbf{0.6219} & simple rk $9$ fails (all $i \ge 0$) \\
+\textbf{251} & \textbf{0.1321} & \textbf{0.2091} & \textbf{0.2091} & \textbf{0.1648} & simple rk $9$ fails (all $i \ge 0$) \\
+\bottomrule
+\end{tabular}
+\caption{Exact log-concavity ratios (computed in exact rational arithmetic by \texttt{verify\_formulas.py}) for the Chow polynomial of $\sfY_{7,q}$ and the limit polynomials $Q_{\sfY_{7,q}}(x, 0)$ (governing $i = 0$) and $L_{\sfY_{7,q}}(x)$ (governing every $i \ge 1$) of the simple rank-$9$ matroid $\sfY_{7,q} \oplus \sfU_{2,m}$.}\label{tab:ratios}
+\end{table}
+
+\section{Remarks and Open Questions}\label{sec:remarks}
+
+\begin{remark}[Direct-sum transfer from arbitrary multichain-non-log-concave matroids]
+Theorem~\ref{thm:directsum} also combines directly with the asymptotic machinery of~\cite[Proposition~2.6]{bcel2026}: for \emph{any} simple loopless matroid $\sfM$ satisfying $Z_{\sfM}(j)^2 < Z_{\sfM}(j-1) Z_{\sfM}(j+1)$ for some $j \ge 3$ (e.g., any of the four families in~\cite[Theorem~B]{bcel2026}), taking $\sfP_{N,s} := \sfM^{\oplus N} \oplus \sfU_{1,1}^{\oplus s}$ gives $[x^k](x Q_{\sfP_{N,s}}) \sim [x^k](x L_{\sfP_{N,s}}) \sim \frac{1}{2} k (k+1)^{s+1} Z_{\sfM}(k+1)^N$ as $N \to \infty$. Thus for every fixed $s \ge 0$ and all sufficiently large $N$, both $Q$ and $L$ fail log-concavity at index $j - 2$, producing simple counterexamples $\sfP_{N,s} \oplus \sfU_{2,m}$ without any specific flag $f$-vector computation.
+\end{remark}
+
+\begin{remark}[Exact Koszul homology checks]
+As an independent check of Lemma~\ref{lem:parallel} and Theorem~\ref{thm:directsum} (including the exact blow-up factor $x$ from~\cite[Corollary~A.10]{binder2026matroid}), \texttt{verify\_formulas.py} computes $\HPoin(X_{\uSigma_{\sfM}})$ directly from the Koszul complex of $\bbQ[\uSigma_{\sfM}]$ and confirms exact agreement on $\sfU_{2,3}^{(1)}$, $\sfU_{2,3}^{(2)}$, $(\sfU_{2,3} \oplus \sfU_{1,1})^{(1)}$, $\sfU_{2,3} \oplus \sfU_{1,1}$, $\sfU_{2,3} \oplus \sfU_{2,3}$, and $\sfU_{2,3} \oplus \sfU_{2,4}$.
+\end{remark}
+
+\begin{remark}[What remains open]
+Three sharper refinements of Conjecture~\ref{conj:bv} remain open for $i \ge 1$:
+\begin{enumerate}\itemsep 1pt
+\item \emph{Low rank ($r \le 6$).} Since Chow polynomials ($i = 0$) are real-rooted for all matroids of rank $r \le 6$~\cite{cfl2026gal}, neither Lemma~\ref{lem:parallel} nor Theorem~\ref{thm:directsum} can detect failures at $r \le 6$; whether $\uH^i_{\sfM}(x)$ is real-rooted for all $i \ge 1$ when $r \le 6$ is open.
+\item \emph{Simple matroids of ranks $7$ and $8$.} Theorem~\ref{thm:simple} constructs simple counterexamples in every rank $r \ge 9$, leaving simple matroids of ranks $7$ and $8$ open for $i \ge 1$.
+\item \emph{$3$-connected simple matroids for $i \ge 1$.} Theorem~\ref{thm:connected} yields connected (non-simple) counterexamples for all $r \ge 7$, while Theorem~\ref{thm:simple} yields simple (disconnected) counterexamples for all $r \ge 9$. Constructing $3$-connected simple counterexamples for $i \ge 1$ remains open.
+\end{enumerate}
+\end{remark}
+
+\paragraph{Tool and Computational Disclosure.}
+Exploratory calculations, literature cross-checks, and manuscript preparation used AI coding and reasoning assistants (Gemini~4~Neon). Every mathematical proof in Lemmas~\ref{lem:parallel}--\ref{lem:Yrq} and Theorems~\ref{thm:connected}--\ref{thm:simple} was independently verified, and all finite Koszul homology and flag $f$-vector checks are reproduced by the standalone exact-arithmetic script \texttt{verify\_formulas.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
