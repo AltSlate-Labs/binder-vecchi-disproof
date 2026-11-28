@@ -63,6 +63,8 @@
   <a href="https://github.com/AltSlate-Labs/binder-vecchi-disproof">code &amp; source</a><br>
   <span class="pill">preprint, not peer-reviewed</span><span class="pill">exact verifier ≈ 2 s</span></div>
 
+<div class="card"><h3>Correction, 28 Nov 2026</h3>The first version of the paper stated one limit formula for all $i\ge1$. The limit actually depends on $i$ (section 5). The theorems stand, but one threshold moved: at rank 9, every $i\ge1$ fails from $q=109$, not $q=101$. This page and the verifier are corrected. The paper PDF is not yet.</div>
+
 <p class="lede">Binder and Vecchi conjectured that a family of polynomials attached to every matroid has only real roots.
 This note shows the conjecture fails for <em>every</em> member of the family, and fails badly: the coefficients are not even
 log-concave. Here is the idea without the machinery.</p>
@@ -139,8 +141,9 @@ For $\mathsf M\oplus\mathsf U_{2,m}$ it reads
 $$\mathrm{HPoin}(\mathsf M\oplus\mathsf U_{2,m})=\mathrm{HPoin}(\mathsf U_{2,m})\,\mathrm{HPoin}(\mathsf M\oplus\mathsf U_{1,1})
 \;+\;m\,x\,(1+wx)^{m-2}\,Q_{\mathsf M}(x,w).$$
 The factor $(1+wx)^{m-2}$ is the same mechanism as idea one in disguise: the line’s points act like copies <em>locally</em>, even though
-none are copies globally. As $m\to\infty$, every $\underline{\mathsf H}^i$ (suitably scaled) tends to a fixed limit polynomial that depends only
-on Chow polynomials of $\mathsf M$ with one or two free elements added. Choose $\mathsf M=\mathsf Y_{7,q}$, and the limit inherits the dent.</p>
+none are copies globally. As $m\to\infty$, each $\underline{\mathsf H}^i$ (suitably scaled) tends to a limit polynomial built only from Chow polynomials of $\mathsf M$ with one or two free
+elements added. The limit depends mildly on $i$: it is a blend $Q+\tfrac{i}{i+1}(L-Q)$ of two fixed polynomials, $Q$ (the $i=0$ limit) and $L$ (the $i\to\infty$ limit). A dent at a
+fixed position survives blending, so once $Q$ and $L$ both dent there, every $i$ does. Choose $\mathsf M=\mathsf Y_{7,q}$ with $q\ge113$ and that is what happens.</p>
 
 <div class="card">
   <h3>Theorem 3</h3>
@@ -155,13 +158,12 @@ log-concavity ratio of a polynomial. Anything below <span style="color:var(--acc
 
 <figure>
   <svg id="chart" viewBox="0 0 640 275" width="100%" role="img" aria-label="Log-concavity ratio versus q for three polynomials, with the threshold 1 marked"></svg>
-  <figcaption>The worst ratio versus $q$. The dashed line is the threshold. The Chow polynomial of $\mathsf Y_{7,q}$ dents from $q=97$. The limit polynomial
-  governing $i\ge1$ for the simple rank-9 example dents from $q=101$, and the one governing $i=0$ dents from $q=113$.</figcaption>
+  <figcaption>The worst ratio versus $q$. The dashed line is the threshold. The Chow polynomial of $\mathsf Y_{7,q}$ dents from $q=97$. For the simple rank-9 example, the $i\to\infty$ limit dents from $q=101$, the $i=1$ limit (and so every $i\ge1$) from $q=109$, and the $i=0$ limit from $q=113$.</figcaption>
 </figure>
 
 <div class="scroll">
 <table>
-  <thead><tr><th>$q$</th><th>Chow of $\mathsf Y_{7,q}$</th><th>limit, $i=0$</th><th>limit, $i\ge 1$</th><th>what fails</th></tr></thead>
+  <thead><tr><th>$q$</th><th>Chow of $\mathsf Y_{7,q}$</th><th>limit, $i=0$</th><th>limit, $i=1$</th><th>limit, $i\to\infty$</th><th>what fails</th></tr></thead>
   <tbody id="tbl"></tbody>
 </table>
 </div>
@@ -225,12 +227,12 @@ python3 verify_formulas.py</code></pre>
 
   // Data (verify_formulas.py output, rounded)
   var rows = [
-    [97, 0.8764, 1.3079, 1.0425, "connected rank 7 (with copies), all i"],
-    [101, 0.8090, 1.2118, 0.9652, "simple rank 9, every i ≥ 1"],
-    [109, 0.6955, 1.0487, 0.8343, "simple rank 9, every i ≥ 1"],
-    [113, 0.6476, 0.9793, 0.7786, "simple rank 9, all i ≥ 0"],
-    [127, 0.5135, 0.7835, 0.6219, "simple rank 9, all i ≥ 0"],
-    [251, 0.1321, 0.2091, 0.1648, "simple rank 9, all i ≥ 0"]
+    [97, 0.8764, 1.3079, 1.1000, 1.0425, "connected rank 7 (with copies), all i"],
+    [101, 0.8090, 1.2118, 1.0187, 0.9652, "simple rank 9, i ≥ 2 only"],
+    [109, 0.6955, 1.0487, 0.8810, 0.8343, "simple rank 9, every i ≥ 1"],
+    [113, 0.6476, 0.9793, 0.8223, 0.7786, "simple rank 9, all i ≥ 0"],
+    [127, 0.5135, 0.7835, 0.6572, 0.6219, "simple rank 9, all i ≥ 0"],
+    [251, 0.1321, 0.2091, 0.1747, 0.1648, "simple rank 9, all i ≥ 0"]
   ];
   var tb = document.getElementById("tbl");
   rows.forEach(function (r) {
@@ -238,7 +240,7 @@ python3 verify_formulas.py</code></pre>
     r.forEach(function (v, j) {
       var td = document.createElement("td");
       td.textContent = typeof v === "number" && j > 0 ? v.toFixed(4) : v;
-      if (j > 0 && j < 4 && v < 1) td.className = "bad";
+      if (j > 0 && j < 5 && v < 1) td.className = "bad";
       tr.appendChild(td);
     });
     tb.appendChild(tr);
@@ -263,7 +265,8 @@ python3 verify_formulas.py</code></pre>
   var series = [
     { j: 1, name: "Chow of Y7,q", dash: "" },
     { j: 2, name: "limit, i = 0", dash: "6 3" },
-    { j: 3, name: "limit, i ≥ 1", dash: "2 3" }
+    { j: 3, name: "limit, i = 1", dash: "2 3" },
+    { j: 4, name: "limit, i → ∞", dash: "8 3 2 3" }
   ];
   series.forEach(function (s, k) {
     var pts = rows.map(function (r) { return X(r[0]) + "," + Y(r[s.j]); }).join(" ");

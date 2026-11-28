@@ -425,7 +425,17 @@ def main():
             row_str.append(f"r={r}: {rat:.6f}")
         print(f"    q={q:3d} -> " + ",  ".join(row_str))
 
-    print("\n  Simple rank-9 limit polynomials Q_M(x,0) (i=0) and L_M(x) (i>=1) for M = Y_{7,q}:")
+    # H^i of U_{2,m} for i >= 1: x * (i*C(m-1,i+1) + C(m-2,i)), checked against Koszul homology.
+    # (Paper v1 states i*C(m,i+1) + C(m-1,i+1), which is wrong; see README "Correction".)
+    for m in (3, 4, 5):
+        P = hpoin_koszul(m, flats_uniform(2, m))
+        for i in range(1, m - 1):
+            assert P[(i, 1)] == i * comb(m - 1, i + 1) + comb(m - 2, i)
+    print("  [PASS] H^i(U_{2,m}) = x (i C(m-1,i+1) + C(m-2,i)) for m = 3, 4, 5 (Koszul).")
+
+    # Corrected limit: (i!/m^(i+1)) H^i(M + U_{2,m}) -> x [Q + (i/(i+1)) H^0(M + U_{1,1})],
+    # a convex combination of Q (c = 0) and L = Q + H^0(M + U_{1,1}) (c = 1, the i -> oo case).
+    print("\n  Simple rank-9 limit polynomials for M = Y_{7,q}: Q (i=0), Q + (i/(i+1))(L-Q) (i>=1), L (i->oo):")
     for q in [97, 101, 109, 113, 127, 251]:
         aq = flag_f_Mq(q)
         a2 = prod_flag_f(aq, 4, aq, 4)
@@ -439,13 +449,20 @@ def main():
         # Verify both index 1 and index 5 (min)
         mQ = min(rQ)
         mL = min(rL)
-        if q >= 101:
-            assert mL < 1
+        n_ = max(len(Q), len(L))
+        Qp, Lp = Q + [0] * (n_ - len(Q)), L + [0] * (n_ - len(L))
+        m_i = {i: min(lc_ratios(trim([(i + 1) * c + i * (l - c) for c, l in zip(Qp, Lp)]))) for i in range(1, 51)}
+        if q == 97:
+            assert all(v >= 1 for v in m_i.values()) and mL >= 1
+        if q == 101:
+            assert m_i[1] >= 1 and all(m_i[i] < 1 for i in range(2, 51)) and mL < 1
+        if q >= 109:
+            assert all(v < 1 for v in m_i.values()) and mL < 1
         if q >= 113:
             assert mQ < 1
         print(
-            f"    q={q:3d}: H(Y7)={float(rH):.6f} | Q idx1={float(rQ[0]):.6f}, min(Q)={float(mQ):.6f} | "
-            f"L idx1={float(rL[0]):.6f}, min(L)={float(mL):.6f}"
+            f"    q={q:3d}: H(Y7)={float(rH):.6f} | min(Q)={float(mQ):.6f} | i=1: {float(m_i[1]):.6f} | "
+            f"i=2: {float(m_i[2]):.6f} | min(L)={float(mL):.6f}"
         )
 
     print(f"\nALL CHECKS PASSED in {time.time() - t0:.2f} s.")
