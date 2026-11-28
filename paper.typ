@@ -130,7 +130,8 @@ a Bergman fan and apply it to $sans(M) plus.o sans(U)_(2, m)$.
 
 Every algebraic identity in Theorems 1–2 and every finite-field threshold in Theorem 3 is independently
 checked by exact rational Koszul homology and exact flag $f$-vector arithmetic in the accompanying
-dependency-free Python script `verify_formulas.py` (runtime under 2 seconds).
+dependency-free Python script `verify_formulas.py` (runtime under 2 seconds), available at
+#link("https://github.com/AltSlate-Labs/binder-vecchi-disproof")[`https://github.com/AltSlate-Labs/binder-vecchi-disproof`].
 
 = Parallel Extensions and Proof of Theorem 1 <sec-parallel>
 

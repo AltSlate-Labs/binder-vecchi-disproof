@@ -24,4 +24,4 @@ cd arxiv && tar czf ../binder-vecchi-disproof-arxiv.tar.gz main.tex main.bbl ref
 ## Upload metadata
 - **Primary category:** `math.CO` (Combinatorics)
 - **Optional cross-list:** `math.AG` (Algebraic Geometry)
-- **Comments:** 9 pages; disproves Conjecture 1.5 of arXiv:2609.15946 for every i >= 0 (connected loopless matroids of every rank r >= 7, and simple matroids of every rank r >= 9). Accompanying exact verification script available in the repository.
+- **Comments:** 9 pages; disproves Conjecture 1.5 of arXiv:2609.15946 for every i >= 0 (connected loopless matroids of every rank r >= 7, and simple matroids of every rank r >= 9). Accompanying exact verification script available at https://github.com/AltSlate-Labs/binder-vecchi-disproof.
