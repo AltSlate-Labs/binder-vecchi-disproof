@@ -83,7 +83,7 @@ For every loopless matroid $\sfM$ of rank $r$ on the ground set $[n]$ and for ev
 
 Since a polynomial with nonnegative coefficients and only real zeros is log-concave by Newton's inequalities, a failure of log-concavity immediately refutes real-rootedness. For $i = 0$, the real-rootedness of Chow polynomials was recently disproved by B\'erczi, Coron, Eur, and Li~\cite{bcel2026}, who constructed explicit families of matroids whose Chow polynomials fail log-concavity starting at the minimal possible rank $r = 7$ (every matroid of rank at most $6$ has a real-rooted Chow polynomial~\cite{cfl2026gal}).
 
-In this note, we show that Conjecture~\ref{conj:bv} fails for \emph{every} $i \ge 0$---already at the level of log-concavity---both for connected loopless matroids (starting at the sharp rank $r = 7$) and when restricted to \emph{simple} matroids (starting at rank $r = 9$).
+In this note, we show that Conjecture~\ref{conj:bv} fails for \emph{every} $i \ge 0$---already at the level of log-concavity---both for connected loopless matroids (starting at rank $r = 7$, the smallest rank possible for $i = 0$) and when restricted to \emph{simple} matroids (starting at rank $r = 9$).
 
 \begin{theorem}\label{thm:connected}
 For every integer $r \ge 7$ and every integer $I \ge 0$, there exists a connected loopless matroid $\sfM$ of rank $r$ such that the refined Hodge--Poincar\'e polynomial $\uH^i_{\sfM}(x)$ fails log-concavity (and hence is not real-rooted) simultaneously for all $0 \le i \le I$.
@@ -103,16 +103,16 @@ P(\sfM \oplus \sfU_{2,m}) = P(\sfU_{2,m})\, P(\sfM \oplus \sfU_{1,1}) + m x (1 +
 where $Q_{\sfM}(x, w) := P(\sfM) + \sum_{\emptyset < F < E} P(\sfM|_F)\, P\bigl((\sfM / F) \oplus \sfU_{1,1}\bigr)$. Consequently, the $m \to \infty$ limits of the refined Hodge--Poincar\'e polynomials depend solely on Chow polynomials:
 \begin{align}
 \lim_{m \to \infty} \frac{1}{m}\, \uH^0_{\sfM \oplus \sfU_{2,m}}(x) &= x\, Q_{\sfM}(x, 0) = \frac{1}{2}\Bigl(\uH^0_{\sfM \oplus \sfU_{1,1}^{\oplus 2}}(x) - (1+x)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)\Bigr), \label{eq:lim0}\\
-\lim_{m \to \infty} \frac{i!}{m^{i+1}}\, \uH^i_{\sfM \oplus \sfU_{2,m}}(x) &= x\, L_{\sfM}(x) = \frac{1}{2}\Bigl(\uH^0_{\sfM \oplus \sfU_{1,1}^{\oplus 2}}(x) - (1-x)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)\Bigr) \qquad (i \ge 1), \label{eq:limi}
+\lim_{m \to \infty} \frac{i!}{m^{i+1}}\, \uH^i_{\sfM \oplus \sfU_{2,m}}(x) &= x\, L^{(i)}_{\sfM}(x) = \frac{1}{2}\Bigl(\uH^0_{\sfM \oplus \sfU_{1,1}^{\oplus 2}}(x) - \bigl(1-\tfrac{i-1}{i+1}\,x\bigr)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)\Bigr) \qquad (i \ge 1), \label{eq:limi}
 \end{align}
-where $L_{\sfM}(x) := \uH^0_{\sfM \oplus \sfU_{1,1}}(x) + Q_{\sfM}(x, 0)$.
+where $L^{(i)}_{\sfM}(x) := Q_{\sfM}(x, 0) + \frac{i}{i+1}\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x) = \frac{1}{i+1}\, Q_{\sfM}(x, 0) + \frac{i}{i+1}\, L_{\sfM}(x)$, and $L_{\sfM}(x) := \uH^0_{\sfM \oplus \sfU_{1,1}}(x) + Q_{\sfM}(x, 0)$ is the coefficientwise limit of $L^{(i)}_{\sfM}$ as $i \to \infty$.
 \end{theorem}
 
 \begin{theorem}\label{thm:simple}
-For every integer $r \ge 9$ and every integer $I \ge 0$, there exists a simple loopless matroid $\sfN$ of rank $r$ such that $\uH^i_{\sfN}(x)$ fails log-concavity (and hence is not real-rooted) simultaneously for all $0 \le i \le I$. Explicitly, for $r = 9$ and any odd prime power $q \ge 113$, the simple matroid $\sfY_{7,q} \oplus \sfU_{2,m}$ has this property for all sufficiently large $m$ (and $q \ge 101$ already breaks log-concavity for all $1 \le i \le I$).
+For every integer $r \ge 9$ and every integer $I \ge 0$, there exists a simple loopless matroid $\sfN$ of rank $r$ such that $\uH^i_{\sfN}(x)$ fails log-concavity (and hence is not real-rooted) simultaneously for all $0 \le i \le I$. Explicitly, for $r = 9$ and any odd prime power $q \ge 113$, the simple matroid $\sfY_{7,q} \oplus \sfU_{2,m}$ has this property for all sufficiently large $m$ (and $q \ge 109$ already breaks log-concavity for all $1 \le i \le I$).
 \end{theorem}
 
-Every algebraic identity in Theorems~\ref{thm:connected}--\ref{thm:directsum} and every finite-field threshold in Theorem~\ref{thm:simple} is independently checked by exact rational Koszul homology and exact flag $f$-vector arithmetic in the accompanying dependency-free Python script \texttt{verify\_formulas.py} (runtime under $2$ seconds), available at \url{https://github.com/AltSlate-Labs/binder-vecchi-disproof}.
+The exact identities of Lemma~\ref{lem:parallel} and Theorem~\ref{thm:directsum} are checked on small cases, and every finite-field threshold in Theorem~\ref{thm:simple} is recomputed, by exact rational Koszul homology and exact flag $f$-vector arithmetic in the accompanying dependency-free Python script \texttt{verify\_formulas.py} (runtime under $2$ seconds), available at \url{https://github.com/AltSlate-Labs/binder-vecchi-disproof}.
 
 \section{Parallel Extensions and Proof of Theorem~\ref{thm:connected}}\label{sec:parallel}
 
@@ -218,11 +218,11 @@ This proves~\eqref{eq:MU2m}. Evaluating at $w = 0$ (where $P(\sfU_{2,m})|_{w=0} 
 \[
 \uH^0_{\sfM \oplus \sfU_{2,m}}(x) = (1 + x)\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x) + m x\, Q_{\sfM}(x, 0).
 \]
-Setting $m = 2$ (where $\sfU_{2,2} = \sfU_{1,1}^{\oplus 2}$) solves for $x\, Q_{\sfM}(x, 0)$, giving~\eqref{eq:lim0}, and adding $x\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)$ gives the second equality in~\eqref{eq:limi}. Finally, for each fixed $i \ge 1$,~\cite[Lemma~6.2]{bv2026aug} gives
+Setting $m = 2$ (where $\sfU_{2,2} = \sfU_{1,1}^{\oplus 2}$) solves for $x\, Q_{\sfM}(x, 0)$, giving~\eqref{eq:lim0}, and adding $\frac{i}{i+1}\,x\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)$ gives the second equality in~\eqref{eq:limi}. Finally, for each fixed $i \ge 1$,~\cite[Lemma~6.2]{bv2026aug} gives
 \[
-\uH^i_{\sfU_{2,m}}(x) = x\sum_{\ell=1}^{m-i-1} (m-\ell)\binom{m-2-\ell}{i-1} = x\left(i\binom{m}{i+1} + \binom{m-1}{i+1}\right) = \frac{m^{i+1}}{i!}\,x + O(m^i),
+\uH^i_{\sfU_{2,m}}(x) = x\sum_{\ell=1}^{m-i-1} (m-\ell)\binom{m-2-\ell}{i-1} = x\left(i\binom{m-1}{i+1} + \binom{m-2}{i}\right) = \frac{i}{i+1}\cdot\frac{m^{i+1}}{i!}\,x + O(m^i),
 \]
-while $[(wx)^i]\bigl(mx(1 + wx)^{m-2}\bigr) = m\binom{m-2}{i} x = \frac{m^{i+1}}{i!}\,x + O(m^i)$, and all terms involving $[(wx)^{i-t}]$ for $t \ge 1$ are $O(m^{i+1-t}) = O(m^i)$. Dividing $\uH^i_{\sfM \oplus \sfU_{2,m}}(x)$ by $m^{i+1}/i!$ and letting $m \to \infty$ therefore yields $x\bigl(\uH^0_{\sfM \oplus \sfU_{1,1}}(x) + Q_{\sfM}(x, 0)\bigr) = x\, L_{\sfM}(x)$, establishing~\eqref{eq:limi}.
+while $[(wx)^i]\bigl(mx(1 + wx)^{m-2}\bigr) = m\binom{m-2}{i} x = \frac{m^{i+1}}{i!}\,x + O(m^i)$. In the coefficient of $(wx)^i$ in~\eqref{eq:MU2m}, every term pairing $[(wx)^{s}]$ of $P(\sfU_{2,m})$ or of $mx(1+wx)^{m-2}$ with $s < i$ is $O(m^{s+1}) = O(m^i)$. Dividing $\uH^i_{\sfM \oplus \sfU_{2,m}}(x)$ by $m^{i+1}/i!$ and letting $m \to \infty$ therefore yields $x\bigl(Q_{\sfM}(x, 0) + \frac{i}{i+1}\,\uH^0_{\sfM \oplus \sfU_{1,1}}(x)\bigr) = x\, L^{(i)}_{\sfM}(x)$, establishing~\eqref{eq:limi}.
 \end{proof}
 
 \section{Simple Matroid Counterexamples and Proof of Theorem~\ref{thm:simple}}\label{sec:simple}
@@ -253,31 +253,31 @@ Combining these three bounds yields
 \[
 \frac{q_1^2}{q_0 q_2} = O(q^{-2}) \to 0, \qquad \frac{\ell_1^2}{\ell_0 \ell_2} = O(q^{-2}) \to 0 \qquad (q \to \infty).
 \]
-Choose an odd prime power $q$ large enough that both ratios are strictly less than $1$. By Theorem~\ref{thm:directsum}, for fixed $I \ge 0$, as $m \to \infty$ the normalized polynomial $m^{-1}\uH^0_{\sfN_m}(x)$ converges to $x Q(x)$ and $(i!/m^{i+1})\uH^i_{\sfN_m}(x)$ converges to $x L(x)$ for every $1 \le i \le I$. Thus for all sufficiently large $m$, the simple rank-$r$ matroid $\sfN_m$ violates log-concavity at $x^2$ (hence fails real-rootedness) simultaneously for all $0 \le i \le I$.
+Choose an odd prime power $q$ large enough that both ratios are strictly less than $1$. By Theorem~\ref{thm:directsum}, for fixed $I \ge 0$, as $m \to \infty$ the normalized polynomial $m^{-1}\uH^0_{\sfN_m}(x)$ converges to $x Q(x)$ and $(i!/m^{i+1})\uH^i_{\sfN_m}(x)$ converges to $x L^{(i)}(x) = x\bigl(\frac{1}{i+1} Q(x) + \frac{i}{i+1} L(x)\bigr)$ for every $1 \le i \le I$. Since the geometric mean is concave, $q_1 < \sqrt{q_0 q_2}$ and $\ell_1 < \sqrt{\ell_0 \ell_2}$ imply $c_1 < \sqrt{c_0 c_2}$ for every convex combination $c = (1-\lambda) Q + \lambda L$, so each $L^{(i)}$ also fails log-concavity at index $1$. Thus for all sufficiently large $m$, the simple rank-$r$ matroid $\sfN_m$ violates log-concavity at $x^2$ (hence fails real-rootedness) simultaneously for all $0 \le i \le I$.
 
-For the explicit rank-$9$ threshold, exact integer evaluation of $Q_{\sfY_{7,q}}(x, 0)$ and $L_{\sfY_{7,q}}(x)$ in \texttt{verify\_formulas.py} (Table~\ref{tab:ratios}) confirms that $L$ already fails log-concavity at $q = 101$ (minimum ratio $0.9652 < 1$ at index $5$), and both $q_1^2/(q_0 q_2)$ and $\ell_1^2/(\ell_0 \ell_2)$ drop below $1$ at $q = 113$.
+For the explicit rank-$9$ thresholds, exact integer evaluation of $Q_{\sfY_{7,q}}(x, 0)$ and $L_{\sfY_{7,q}}(x)$ in \texttt{verify\_formulas.py} (Table~\ref{tab:ratios}) shows that at $q = 113$ both $q_1^2/(q_0 q_2) = 0.9793$ and $\ell_1^2/(\ell_0 \ell_2) = 0.9805$ are below $1$, so every $i \ge 0$ fails. For $i \ge 1$ alone the threshold is lower. At $q = 109$, $L^{(1)}$ and $L$ both fail at index $5$ (ratios $0.8810$ and $0.8343$), hence so does every $L^{(i)}$ with $i \ge 1$, by the same convexity. At $q = 101$, $L^{(2)}$ and $L$ fail at index $5$ (ratios $0.9947$ and $0.9652$), so every $i \ge 2$ fails, while $L^{(1)}$ is log-concave (minimum ratio $1.0187$).
 \end{proof}
 
 \begin{table}[!htb]\centering\small
 \begin{tabular}{@{}crrrrl@{}}
 \toprule
-$q$ & $H_2^2 / (H_1 H_3)$ ($\sfY_{7,q}$) & $q_1^2 / (q_0 q_2)$ & $\min_j \frac{q_j^2}{q_{j-1}q_{j+1}}$ & $\min_j \frac{\ell_j^2}{\ell_{j-1}\ell_{j+1}}$ & Status ($\sfY_{7,q} \oplus \sfU_{2,m}$) \\
+$q$ & $H_2^2 / (H_1 H_3)$ ($\sfY_{7,q}$) & $\min$ ratio, $Q$ & $\min$ ratio, $L^{(1)}$ & $\min$ ratio, $L$ & Status ($\sfY_{7,q} \oplus \sfU_{2,m}$) \\
 \midrule
-97  & \textbf{0.8764} & 1.3079 & 1.3079 & 1.0425 & connected rk $7$ fails ($i \ge 0$) \\
-\textbf{101} & \textbf{0.8090} & 1.2118 & 1.2118 & \textbf{0.9652} & simple rk $9$ fails ($i \ge 1$) \\
-\textbf{109} & \textbf{0.6955} & 1.0487 & 1.0487 & \textbf{0.8343} & simple rk $9$ fails ($i \ge 1$) \\
-\textbf{113} & \textbf{0.6476} & \textbf{0.9793} & \textbf{0.9793} & \textbf{0.7786} & simple rk $9$ fails (all $i \ge 0$) \\
-\textbf{127} & \textbf{0.5135} & \textbf{0.7835} & \textbf{0.7835} & \textbf{0.6219} & simple rk $9$ fails (all $i \ge 0$) \\
-\textbf{251} & \textbf{0.1321} & \textbf{0.2091} & \textbf{0.2091} & \textbf{0.1648} & simple rk $9$ fails (all $i \ge 0$) \\
+97  & \textbf{0.8764} & 1.3079 & 1.1000 & 1.0425 & connected rk $7$ fails ($i \ge 0$) \\
+\textbf{101} & \textbf{0.8090} & 1.2118 & 1.0187 & \textbf{0.9652} & simple rk $9$ fails ($i \ge 2$) \\
+\textbf{109} & \textbf{0.6955} & 1.0487 & \textbf{0.8810} & \textbf{0.8343} & simple rk $9$ fails ($i \ge 1$) \\
+\textbf{113} & \textbf{0.6476} & \textbf{0.9793} & \textbf{0.8223} & \textbf{0.7786} & simple rk $9$ fails (all $i \ge 0$) \\
+\textbf{127} & \textbf{0.5135} & \textbf{0.7835} & \textbf{0.6572} & \textbf{0.6219} & simple rk $9$ fails (all $i \ge 0$) \\
+\textbf{251} & \textbf{0.1321} & \textbf{0.2091} & \textbf{0.1747} & \textbf{0.1648} & simple rk $9$ fails (all $i \ge 0$) \\
 \bottomrule
 \end{tabular}
-\caption{Exact log-concavity ratios (computed in exact rational arithmetic by \texttt{verify\_formulas.py}) for the Chow polynomial of $\sfY_{7,q}$ and the limit polynomials $Q_{\sfY_{7,q}}(x, 0)$ (governing $i = 0$) and $L_{\sfY_{7,q}}(x)$ (governing every $i \ge 1$) of the simple rank-$9$ matroid $\sfY_{7,q} \oplus \sfU_{2,m}$.}\label{tab:ratios}
+\caption{Exact minimum log-concavity ratios $\min_j c_j^2/(c_{j-1}c_{j+1})$ (computed in exact rational arithmetic by \texttt{verify\_formulas.py}) for the Chow polynomial of $\sfY_{7,q}$ and the limit polynomials of the simple rank-$9$ matroid $\sfY_{7,q} \oplus \sfU_{2,m}$: $Q$ (governing $i = 0$), $L^{(1)}$ (governing $i = 1$) and $L$ (the $i \to \infty$ limit). Every $L^{(i)}$ with $i \ge 1$ is a convex combination of $L^{(1)}$ and $L$.}\label{tab:ratios}
 \end{table}
 
 \section{Remarks and Open Questions}\label{sec:remarks}
 
 \begin{remark}[Direct-sum transfer from arbitrary multichain-non-log-concave matroids]
-Theorem~\ref{thm:directsum} also combines directly with the asymptotic machinery of~\cite[Proposition~2.6]{bcel2026}: for \emph{any} simple loopless matroid $\sfM$ satisfying $Z_{\sfM}(j)^2 < Z_{\sfM}(j-1) Z_{\sfM}(j+1)$ for some $j \ge 3$ (e.g., any of the four families in~\cite[Theorem~B]{bcel2026}), taking $\sfP_{N,s} := \sfM^{\oplus N} \oplus \sfU_{1,1}^{\oplus s}$ gives $[x^k](x Q_{\sfP_{N,s}}) \sim [x^k](x L_{\sfP_{N,s}}) \sim \frac{1}{2} k (k+1)^{s+1} Z_{\sfM}(k+1)^N$ as $N \to \infty$. Thus for every fixed $s \ge 0$ and all sufficiently large $N$, both $Q$ and $L$ fail log-concavity at index $j - 2$, producing simple counterexamples $\sfP_{N,s} \oplus \sfU_{2,m}$ without any specific flag $f$-vector computation.
+Theorem~\ref{thm:directsum} also combines directly with the asymptotic machinery of~\cite[Proposition~2.6]{bcel2026}: for \emph{any} simple loopless matroid $\sfM$ satisfying $Z_{\sfM}(j)^2 < Z_{\sfM}(j-1) Z_{\sfM}(j+1)$ for some $j \ge 3$ (e.g., any of the four families in~\cite[Theorem~B]{bcel2026}), taking $\sfP_{N,s} := \sfM^{\oplus N} \oplus \sfU_{1,1}^{\oplus s}$ gives $[x^k](x Q_{\sfP_{N,s}}) \sim [x^k](x L_{\sfP_{N,s}}) \sim \frac{1}{2} k (k+1)^{s+1} Z_{\sfM}(k+1)^N$ as $N \to \infty$. Thus for every fixed $s \ge 0$ and all sufficiently large $N$, both $Q$ and $L$ (and hence every $L^{(i)}$) fail log-concavity at index $j - 2$, producing simple counterexamples $\sfP_{N,s} \oplus \sfU_{2,m}$ without any specific flag $f$-vector computation.
 \end{remark}
 
 \begin{remark}[Exact Koszul homology checks]
@@ -294,7 +294,7 @@ Three sharper refinements of Conjecture~\ref{conj:bv} remain open for $i \ge 1$:
 \end{remark}
 
 \paragraph{Tool and Computational Disclosure.}
-Exploratory calculations, literature cross-checks, and manuscript preparation used AI coding and reasoning assistants (Gemini~4~Neon). Every mathematical proof in Lemmas~\ref{lem:parallel}--\ref{lem:Yrq} and Theorems~\ref{thm:connected}--\ref{thm:simple} was independently verified, and all finite Koszul homology and flag $f$-vector checks are reproduced by the standalone exact-arithmetic script \texttt{verify\_formulas.py}.
+Exploratory calculations, literature cross-checks, and manuscript preparation used AI coding and reasoning assistants (Gemini~4~Neon and Claude). The $i \ge 1$ limit in Theorem~\ref{thm:directsum} was corrected after an external review of an earlier draft; the proofs were rechecked afterwards, and all finite Koszul homology and flag $f$-vector checks are reproduced by the standalone exact-arithmetic script \texttt{verify\_formulas.py}.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

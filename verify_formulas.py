@@ -426,7 +426,7 @@ def main():
         print(f"    q={q:3d} -> " + ",  ".join(row_str))
 
     # H^i of U_{2,m} for i >= 1: x * (i*C(m-1,i+1) + C(m-2,i)), checked against Koszul homology.
-    # (Paper v1 states i*C(m,i+1) + C(m-1,i+1), which is wrong; see README "Correction".)
+    # (An earlier draft stated i*C(m,i+1) + C(m-1,i+1), which is wrong; see README "Correction".)
     for m in (3, 4, 5):
         P = hpoin_koszul(m, flats_uniform(2, m))
         for i in range(1, m - 1):

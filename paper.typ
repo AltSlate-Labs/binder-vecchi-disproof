@@ -93,7 +93,7 @@ families of matroids whose Chow polynomials fail log-concavity starting at the m
 (every matroid of rank at most $6$ has a real-rooted Chow polynomial @cfl2026gal).
 
 In this note, we show that Conjecture 1.5 fails for *every* $i >= 0$—already at the level of
-log-concavity—both for connected loopless matroids (starting at the sharp rank $r = 7$) and when restricted
+log-concavity—both for connected loopless matroids (starting at rank $r = 7$, the smallest rank possible for $i = 0$) and when restricted
 to *simple* matroids (starting at rank $r = 9$).
 
 #thm("Theorem 1 (Connected loopless matroids, every rank r ≥ 7 and all i ≥ 0)")[
@@ -116,8 +116,10 @@ a Bergman fan and apply it to $sans(M) plus.o sans(U)_(2, m)$.
   where $Q_sans(M)(x, w) := P(sans(M)) + sum_(emptyset < F < E) P(sans(M)|_F) P((sans(M) \/ F) plus.o sans(U)_(1, 1))$.
   Consequently, the $m -> oo$ limits of the refined Hodge–Poincaré polynomials depend solely on Chow polynomials:
   $ lim_(m -> oo) 1 / m underline(sans(H))^0_(sans(M) plus.o sans(U)_(2, m))(x) = x Q_sans(M)(x, 0) = 1 / 2 (underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1)^(plus.o 2))(x) - (1 + x) underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)), $
-  $ lim_(m -> oo) (i!) / (m^(i + 1)) underline(sans(H))^i_(sans(M) plus.o sans(U)_(2, m))(x) = x L_sans(M)(x) = 1 / 2 (underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1)^(plus.o 2))(x) - (1 - x) underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)) quad (i >= 1), $
-  where $L_sans(M)(x) := underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x) + Q_sans(M)(x, 0)$.
+  and, for every $i >= 1$,
+  $ lim_(m -> oo) (i!) / (m^(i + 1)) underline(sans(H))^i_(sans(M) plus.o sans(U)_(2, m))(x) = x L^((i))_sans(M)(x) = 1 / 2 (underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1)^(plus.o 2))(x) - (1 - (i - 1) / (i + 1) x) underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)), $
+  where $L^((i))_sans(M)(x) := Q_sans(M)(x, 0) + i / (i + 1) underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x) = 1 / (i + 1) Q_sans(M)(x, 0) + i / (i + 1) L_sans(M)(x)$,
+  and $L_sans(M)(x) := underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x) + Q_sans(M)(x, 0)$ is the coefficientwise limit of $L^((i))_sans(M)$ as $i -> oo$.
 ]
 
 #thm("Theorem 3 (Simple matroids, every rank r ≥ 9 and all i ≥ 0)")[
@@ -125,11 +127,11 @@ a Bergman fan and apply it to $sans(M) plus.o sans(U)_(2, m)$.
   rank $r$ such that $underline(sans(H))^i_sans(N)(x)$ fails log-concavity (and hence is not real-rooted)
   simultaneously for all $0 <= i <= I$. Explicitly, for $r = 9$ and any odd prime power $q >= 113$, the
   simple matroid $sans(Y)_(7, q) plus.o sans(U)_(2, m)$ has this property for all sufficiently large $m$
-  (and $q >= 101$ already breaks log-concavity for all $1 <= i <= I$).
+  (and $q >= 109$ already breaks log-concavity for all $1 <= i <= I$).
 ]
 
-Every algebraic identity in Theorems 1–2 and every finite-field threshold in Theorem 3 is independently
-checked by exact rational Koszul homology and exact flag $f$-vector arithmetic in the accompanying
+The exact identities of Lemma 1 and Theorem 2 are checked on small cases, and every finite-field threshold
+in Theorem 3 is recomputed, by exact rational Koszul homology and exact flag $f$-vector arithmetic in the accompanying
 dependency-free Python script `verify_formulas.py` (runtime under 2 seconds), available at
 #link("https://github.com/AltSlate-Labs/binder-vecchi-disproof")[`https://github.com/AltSlate-Labs/binder-vecchi-disproof`].
 
@@ -318,13 +320,14 @@ $ P(sans(M), cal(H)) = P(sans(M), cal(G)) + (x - x^s) / (1 - x) (product_(t=1)^s
   Setting $m = 2$ (where $sans(U)_(2, 2) = sans(U)_(1, 1)^(plus.o 2)$) solves for $x Q_sans(M)(x, 0)$
   purely in terms of Chow polynomials:
   $ x Q_sans(M)(x, 0) = 1 / 2 (underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1)^(plus.o 2))(x) - (1 + x) underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)), $
-  and adding $x underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)$ gives the stated formula for
-  $x L_sans(M)(x)$. Finally, for each fixed $i >= 1$, @bv2026aug, Lemma 6.2 gives
-  $ underline(sans(H))^i_(sans(U)_(2, m))(x) = x sum_(ell=1)^(m - i - 1) (m - ell) binom(m - 2 - ell, i - 1) = x (i binom(m, i + 1) + binom(m - 1, i + 1)) = (m^(i + 1) / (i!)) x + O(m^i), $
-  while $[(w x)^i](m x (1 + w x)^(m - 2)) = m binom(m - 2, i) x = (m^(i + 1) / (i!)) x + O(m^i)$, and all
-  terms involving $[(w x)^(i - t)]$ for $t >= 1$ are $O(m^(i + 1 - t)) = O(m^i)$. Dividing
+  and adding $i / (i + 1) x underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)$ gives the stated formula for
+  $x L^((i))_sans(M)(x)$. Finally, for each fixed $i >= 1$, @bv2026aug, Lemma 6.2 gives
+  $ underline(sans(H))^i_(sans(U)_(2, m))(x) = x sum_(ell=1)^(m - i - 1) (m - ell) binom(m - 2 - ell, i - 1) = x (i binom(m - 1, i + 1) + binom(m - 2, i)) = i / (i + 1) dot (m^(i + 1) / (i!)) x + O(m^i), $
+  while $[(w x)^i](m x (1 + w x)^(m - 2)) = m binom(m - 2, i) x = (m^(i + 1) / (i!)) x + O(m^i)$. In the
+  coefficient of $(w x)^i$ in the exact formula, every term pairing $[(w x)^s]$ of $P(sans(U)_(2, m))$ or of
+  $m x (1 + w x)^(m - 2)$ with $s < i$ is $O(m^(s + 1)) = O(m^i)$. Dividing
   $underline(sans(H))^i_(sans(M) plus.o sans(U)_(2, m))(x)$ by $m^(i + 1) \/ i!$ and letting $m -> oo$
-  therefore yields $x (underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x) + Q_sans(M)(x, 0)) = x L_sans(M)(x)$.
+  therefore yields $x (Q_sans(M)(x, 0) + i / (i + 1) underline(sans(H))^0_(sans(M) plus.o sans(U)_(1, 1))(x)) = x L^((i))_sans(M)(x)$.
 ]
 
 = Simple Matroid Counterexamples and Proof of Theorem 3 <sec-simple>
@@ -365,14 +368,19 @@ log-concavity at index $1$.
   $ q_1^2 / (q_0 q_2) = O(q^(-2)) -> 0, quad ell_1^2 / (ell_0 ell_2) = O(q^(-2)) -> 0 quad (q -> oo). $
   Choose an odd prime power $q$ large enough that both ratios are strictly less than $1$. By Theorem 2, for
   fixed $I >= 0$, as $m -> oo$ the normalized polynomial $m^(-1) underline(sans(H))^0_(sans(N)_m)(x)$ converges
-  to $x Q(x)$ and $(i! \/ m^(i + 1)) underline(sans(H))^i_(sans(N)_m)(x)$ converges to $x L(x)$ for every
-  $1 <= i <= I$. Thus for all sufficiently large $m$, the simple rank-$r$ matroid $sans(N)_m$ violates
+  to $x Q(x)$ and $(i! \/ m^(i + 1)) underline(sans(H))^i_(sans(N)_m)(x)$ converges to
+  $x L^((i))(x) = x (1 / (i + 1) Q(x) + i / (i + 1) L(x))$ for every $1 <= i <= I$. Since the geometric mean is
+  concave, $q_1 < sqrt(q_0 q_2)$ and $ell_1 < sqrt(ell_0 ell_2)$ imply $c_1 < sqrt(c_0 c_2)$ for every convex
+  combination $c = (1 - lambda) Q + lambda L$, so each $L^((i))$ also fails log-concavity at index $1$. Thus for all sufficiently large $m$, the simple rank-$r$ matroid $sans(N)_m$ violates
   log-concavity at $x^2$ (hence fails real-rootedness) simultaneously for all $0 <= i <= I$.
 
-  For the explicit rank-$9$ threshold, exact integer evaluation of $Q_(sans(Y)_(7, q))(x, 0)$ and
-  $L_(sans(Y)_(7, q))(x)$ in `verify_formulas.py` (Table 1) confirms that $L$ already fails log-concavity
-  at $q = 101$ (minimum ratio $0.9652 < 1$ at index $5$, and $q_1^2 \/ (q_0 q_2)$ and $ell_1^2 \/ (ell_0 ell_2)$
-  both drop below $1$ at $q = 113$).
+  For the explicit rank-$9$ thresholds, exact integer evaluation of $Q_(sans(Y)_(7, q))(x, 0)$ and
+  $L_(sans(Y)_(7, q))(x)$ in `verify_formulas.py` (Table 1) shows that at $q = 113$ both
+  $q_1^2 \/ (q_0 q_2) = 0.9793$ and $ell_1^2 \/ (ell_0 ell_2) = 0.9805$ are below $1$, so every $i >= 0$ fails.
+  For $i >= 1$ alone the threshold is lower. At $q = 109$, $L^((1))$ and $L$ both fail at index $5$ (ratios
+  $0.8810$ and $0.8343$), hence so does every $L^((i))$ with $i >= 1$, by the same convexity. At $q = 101$,
+  $L^((2))$ and $L$ fail at index $5$ (ratios $0.9947$ and $0.9652$), so every $i >= 2$ fails, while $L^((1))$
+  is log-concave (minimum ratio $1.0187$).
 ]
 
 #figure(
@@ -381,17 +389,17 @@ log-concavity at index $1$.
     align: (center, right, right, right, right, left),
     stroke: none,
     table.hline(),
-    [*$q$*], [*$H_2^2 / (H_1 H_3)$ ($sans(Y)_(7, q)$)*], [*$q_1^2 / (q_0 q_2)$*], [*$min_j q_j^2 / (q_(j-1) q_(j+1))$*], [*$min_j ell_j^2 / (ell_(j-1) ell_(j+1))$*], [*Status ($sans(Y)_(7, q) plus.o sans(U)_(2, m)$)*],
+    [*$q$*], [*$H_2^2 / (H_1 H_3)$ ($sans(Y)_(7, q)$)*], [*min ratio, $Q$*], [*min ratio, $L^((1))$*], [*min ratio, $L$*], [*Status ($sans(Y)_(7, q) plus.o sans(U)_(2, m)$)*],
     table.hline(stroke: 0.5pt),
-    [97], [*0.8764*], [1.3079], [1.3079], [1.0425], [connected rk 7 fails ($i >= 0$)],
-    [*101*], [*0.8090*], [1.2118], [1.2118], [*0.9652*], [simple rk 9 fails ($i >= 1$)],
-    [*109*], [*0.6955*], [1.0487], [1.0487], [*0.8343*], [simple rk 9 fails ($i >= 1$)],
-    [*113*], [*0.6476*], [*0.9793*], [*0.9793*], [*0.7786*], [simple rk 9 fails (all $i >= 0$)],
-    [*127*], [*0.5135*], [*0.7835*], [*0.7835*], [*0.6219*], [simple rk 9 fails (all $i >= 0$)],
-    [*251*], [*0.1321*], [*0.2091*], [*0.2091*], [*0.1648*], [simple rk 9 fails (all $i >= 0$)],
+    [97], [*0.8764*], [1.3079], [1.1000], [1.0425], [connected rk 7 fails ($i >= 0$)],
+    [*101*], [*0.8090*], [1.2118], [1.0187], [*0.9652*], [simple rk 9 fails ($i >= 2$)],
+    [*109*], [*0.6955*], [1.0487], [*0.8810*], [*0.8343*], [simple rk 9 fails ($i >= 1$)],
+    [*113*], [*0.6476*], [*0.9793*], [*0.8223*], [*0.7786*], [simple rk 9 fails (all $i >= 0$)],
+    [*127*], [*0.5135*], [*0.7835*], [*0.6572*], [*0.6219*], [simple rk 9 fails (all $i >= 0$)],
+    [*251*], [*0.1321*], [*0.2091*], [*0.1747*], [*0.1648*], [simple rk 9 fails (all $i >= 0$)],
     table.hline(),
   ),
-  caption: [Exact log-concavity ratios (computed in exact rational arithmetic by `verify_formulas.py`) for the Chow polynomial of $sans(Y)_(7, q)$ and the limit polynomials $Q_(sans(Y)_(7, q))(x, 0)$ (governing $i = 0$) and $L_(sans(Y)_(7, q))(x)$ (governing every $i >= 1$) of the simple rank-$9$ matroid $sans(Y)_(7, q) plus.o sans(U)_(2, m)$.]
+  caption: [Exact minimum log-concavity ratios $min_j c_j^2 \/ (c_(j-1) c_(j+1))$ (computed in exact rational arithmetic by `verify_formulas.py`) for the Chow polynomial of $sans(Y)_(7, q)$ and the limit polynomials of the simple rank-$9$ matroid $sans(Y)_(7, q) plus.o sans(U)_(2, m)$: $Q$ (governing $i = 0$), $L^((1))$ (governing $i = 1$) and $L$ (the $i -> oo$ limit). Every $L^((i))$ with $i >= 1$ is a convex combination of $L^((1))$ and $L$.]
 )
 
 = Remarks and Open Questions <sec-remarks>
@@ -401,7 +409,7 @@ log-concavity at index $1$.
   satisfying $Z_sans(M)(j)^2 < Z_sans(M)(j - 1) Z_sans(M)(j + 1)$ for some $j >= 3$ (e.g., any of the four
   families in @bcel2026, Theorem B), taking $sans(P)_(N, s) := sans(M)^(plus.o N) plus.o sans(U)_(1, 1)^(plus.o s)$
   gives $[x^k](x Q_(sans(P)_(N, s))) ~ [x^k](x L_(sans(P)_(N, s))) ~ 1 / 2 k (k + 1)^(s + 1) Z_sans(M)(k + 1)^N$
-  as $N -> oo$. Thus for every fixed $s >= 0$ and all sufficiently large $N$, both $Q$ and $L$ fail
+  as $N -> oo$. Thus for every fixed $s >= 0$ and all sufficiently large $N$, both $Q$ and $L$ (and hence every $L^((i))$) fail
   log-concavity at index $j - 2$, producing simple counterexamples $sans(P)_(N, s) plus.o sans(U)_(2, m)$
   without needing any specific flag $f$-vector computation.
 + *Exact Koszul homology checks.* As an independent check of Lemma 1 and Theorem 2 (including the exact
@@ -421,8 +429,8 @@ log-concavity at index $1$.
   3-connected simple counterexamples for $i >= 1$ remains open.
 
 *Tool and Computational Disclosure.* Exploratory calculations, literature cross-checks, and manuscript
-preparation used AI coding and reasoning assistants (Gemini 4 Neon). Every mathematical proof in Lemmas 1–2
-and Theorems 1–3 was independently verified, and all finite Koszul homology and flag $f$-vector checks are
+preparation used AI coding and reasoning assistants (Gemini 4 Neon and Claude). The $i >= 1$ limit in Theorem 2
+was corrected after an external review of an earlier draft; the proofs were rechecked afterwards, and all finite Koszul homology and flag $f$-vector checks are
 reproduced by the standalone exact-arithmetic script `verify_formulas.py`.
 
 #bibliography("refs.bib", style: "ieee")
