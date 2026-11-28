@@ -13,6 +13,8 @@ Dushyant Rajput · AltSlate Labs LLP
 **Intuitive explainer:** <https://altslate-labs.github.io/binder-vecchi-disproof/>  
 **Companion result:** [b-parking magic-positivity disproof](https://github.com/AltSlate-Labs/b-parking-magic-disproof)
 
+<p align="center"><img src="docs/card.png" alt="Result summary card" width="760"></p>
+
 ## Summary
 
 Binder and Vecchi conjectured ([arXiv:2609.15946](https://arxiv.org/abs/2609.15946), Conjecture 1.5) that for every loopless matroid $\mathsf{M}$ of rank $r$ on $[n]$ and every $0 \le i \le n - r$, the $i$-th refined Hodge–Poincaré polynomial $\underline{\mathsf{H}}^i_{\mathsf{M}}(x)$ of the singular cohomology ring $H^\bullet(X_{\underline{\Sigma}_{\mathsf{M}}})$ has only real zeros.
