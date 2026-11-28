@@ -10,7 +10,8 @@ Dushyant Rajput · AltSlate Labs LLP
   <img alt="Verification" src="https://img.shields.io/badge/exact%20Koszul%20verifier-~2s%20pure%20Python-2e7d32?style=flat-square">
 </p>
 
-**Intuitive explainer:** <https://altslate-labs.github.io/binder-vecchi-disproof/>
+**Intuitive explainer:** <https://altslate-labs.github.io/binder-vecchi-disproof/>  
+**Companion result:** [b-parking magic-positivity disproof](https://github.com/AltSlate-Labs/b-parking-magic-disproof)
 
 ## Summary
 
