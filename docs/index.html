@@ -152,7 +152,7 @@ on Chow polynomials of $\mathsf M$ with one or two free elements added. Choose $
 log-concavity ratio of a polynomial. Anything below <span style="color:var(--accent);font-weight:600">1</span> is a dent.</p>
 
 <figure>
-  <svg id="chart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Log-concavity ratio versus q for three polynomials, with the threshold 1 marked"></svg>
+  <svg id="chart" viewBox="0 0 640 275" width="100%" role="img" aria-label="Log-concavity ratio versus q for three polynomials, with the threshold 1 marked"></svg>
   <figcaption>The worst ratio versus $q$. The dashed line is the threshold. The Chow polynomial of $\mathsf Y_{7,q}$ dents from $q=97$. The limit polynomial
   governing $i\ge1$ for the simple rank-9 example dents from $q=101$, and the one governing $i=0$ dents from $q=113$.</figcaption>
 </figure>
@@ -250,13 +250,13 @@ python3 verify_formulas.py</code></pre>
   [0, 0.5, 1, 1.4].forEach(function (v) {
     var t = el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, c); t.textContent = v;
   });
-  rows.forEach(function (r) {
-    var t = el("text", { x: X(r[0]), y: B + 18, "text-anchor": "middle" }, c); t.textContent = r[0];
+  rows.forEach(function (r, i) {
+    var t = el("text", { x: X(r[0]), y: B + (i % 2 ? 32 : 18), "text-anchor": "middle" }, c); t.textContent = r[0];
   });
-  var qt = el("text", { x: (L + R) / 2, y: B + 38, "text-anchor": "middle" }, c); qt.textContent = "q (log scale)";
+  var qt = el("text", { x: (L + R) / 2, y: B + 54, "text-anchor": "middle" }, c); qt.textContent = "q (log scale)";
   el("line", { x1: L, y1: B, x2: R, y2: B, stroke: css("--rule") }, c);
   el("line", { x1: L, y1: Y(1), x2: R, y2: Y(1), stroke: css("--accent"), "stroke-dasharray": "5 4" }, c);
-  var thr = el("text", { x: R - 4, y: Y(1) - 6, "text-anchor": "end" }, c); thr.textContent = "dent below this line";
+  var thr = el("text", { x: R - 4, y: Y(1) + 16, "text-anchor": "end" }, c); thr.textContent = "dent below this line";
   var series = [
     { j: 1, name: "Chow of Y7,q", dash: "" },
     { j: 2, name: "limit, i = 0", dash: "6 3" },
