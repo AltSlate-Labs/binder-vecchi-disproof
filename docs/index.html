@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matroid Hodge Polynomials Dent</title>
+<meta name="description" content="An intuitive walk through the disproof of Binder–Vecchi Conjecture 1.5: refined Hodge–Poincaré polynomials of matroids are not log-concave.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #5f5e58; --rule: #e3e0d8;
+    --card: #ffffff; --accent: #b5341f; --ok: #2e7d32; --bar: #8a8780;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --fg: #ecebe6; --muted: #a8a69e; --rule: #2f2e2a;
+      --card: #1f1e1b; --accent: #ff7a5c; --ok: #7fc784; --bar: #8f8c84;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --fg: #ecebe6; --muted: #a8a69e; --rule: #2f2e2a;
+    --card: #1f1e1b; --accent: #ff7a5c; --ok: #7fc784; --bar: #8f8c84;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.3rem; margin: 48px 0 8px; }
+  .by { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+  .by a, a { color: var(--accent); }
+  .lede { font-size: 1.12rem; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 18px 20px; margin: 22px 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; font-family: system-ui, sans-serif; letter-spacing: .02em; }
+  .note { color: var(--muted); font-size: .92rem; }
+  .pill { display: inline-block; font: 600 .78rem system-ui, sans-serif; padding: 2px 9px;
+    border-radius: 99px; border: 1px solid var(--rule); color: var(--muted); margin-right: 6px; }
+  figure { margin: 26px 0; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  svg text { fill: var(--muted); font: 12px system-ui, sans-serif; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font: .92rem system-ui, sans-serif; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  td.bad { color: var(--accent); font-weight: 600; }
+  ol li, ul li { margin: 6px 0; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Refined Hodge–Poincaré polynomials of matroids are not log-concave</h1>
+<div class="by">Dushyant Rajput · AltSlate Labs ·
+  <a href="https://github.com/AltSlate-Labs/binder-vecchi-disproof/blob/main/paper.pdf">paper (PDF)</a> ·
+  <a href="https://github.com/AltSlate-Labs/binder-vecchi-disproof">code &amp; source</a><br>
+  <span class="pill">preprint, not peer-reviewed</span><span class="pill">exact verifier ≈ 2 s</span></div>
+
+<p class="lede">Binder and Vecchi conjectured that a family of polynomials attached to every matroid has only real roots.
+This note shows the conjecture fails for <em>every</em> member of the family, and fails badly: the coefficients are not even
+log-concave. Here is the idea without the machinery.</p>
+
+<h2>1. The objects, in one paragraph each</h2>
+
+<p><strong>Matroids.</strong> A matroid is an abstract record of which subsets of a set are “independent”, like
+which columns of a matrix are linearly independent, or which edges of a graph contain no cycle. Its <em>flats</em> are the
+closed subsets (think: subspaces spanned by some columns). Flats ordered by inclusion form a lattice, and almost
+everything below is counting chains of flats.</p>
+
+<p><strong>A space built from a matroid.</strong> Each matroid $\mathsf M$ has a Bergman fan, and from it a smooth toric variety
+$X_{\mathsf M}$. Its cohomology carries two gradings: an ordinary degree and a “weight”. Recording the dimensions gives
+a family of polynomials $\underline{\mathsf H}^0_{\mathsf M}(x), \underline{\mathsf H}^1_{\mathsf M}(x), \underline{\mathsf H}^2_{\mathsf M}(x),\dots$, one for each
+$i$, packed together as
+$$\mathrm{HPoin}(X_{\mathsf M};x,w)=\sum_{i\ge 0}(wx)^i\,\underline{\mathsf H}^i_{\mathsf M}(x).$$
+The $i=0$ member is the well-known <em>Chow polynomial</em> of the matroid.</p>
+
+<div class="card">
+  <h3>The conjecture (Binder–Vecchi, arXiv:2609.15946, Conj. 1.5)</h3>
+  For every loopless matroid and every $i$, the polynomial $\underline{\mathsf H}^i_{\mathsf M}(x)$ has only real roots.
+  <p class="note" style="margin:8px 0 0">They proved it for uniform matroids, the most symmetric case.</p>
+</div>
+
+<h2>2. Real roots force “no dents”</h2>
+
+<p>A polynomial with positive coefficients $c_0,c_1,\dots$ and only real roots must be <em>log-concave</em>:
+$$c_k^2 \;\ge\; c_{k-1}\,c_{k+1}\quad\text{for every }k.$$
+Plot $\log c_k$ and the points bend downward like a hill, never dipping in the middle (Newton’s inequalities).
+So to kill real-rootedness it is enough to find one <em>dent</em>: a middle coefficient that is too small compared with its
+neighbours. Throughout, we track the ratio $c_k^2/(c_{k-1}c_{k+1})$. A value below $1$ is a dent.</p>
+
+<figure>
+  <svg id="dent" viewBox="0 0 640 210" width="100%" role="img" aria-label="Schematic: a log-concave coefficient sequence vs. one with a dent"></svg>
+  <figcaption>Schematic, not data. Left: log-concave coefficients (log scale) bend down smoothly. Right: one coefficient sits below the
+  straight line through its neighbours. That single dent rules out real roots.</figcaption>
+</figure>
+
+<h2>3. Where the dent comes from: the $i=0$ case</h2>
+
+<p>Bérczi, Coron, Eur and Li (<a href="https://arxiv.org/abs/2610.17135">arXiv:2610.17135</a>) recently showed Chow polynomials
+can have dents. Their matroids come from finite geometry over a field with $q$ elements (an “affine Klein” family $\mathsf M_q$).
+The Chow polynomial counts chains of flats with weights. As $q$ grows, the number of long chains grows faster in $q$
+than the number of medium chains, so the middle coefficient falls behind. Here the ratio scales like $q^{-2}$, so it eventually drops below $1$.</p>
+
+<p>We use a rank-$r$ version, $\mathsf Y_{r,q}$, two copies of $\mathsf M_q$ plus some free elements, truncated to rank $r$.
+The same counting shows its Chow polynomial dents for every rank $r\ge 7$ once $q$ is large. (Rank $7$ is the floor: every
+matroid of rank $\le 6$ has a real-rooted Chow polynomial.)</p>
+
+<p>That handles $i=0$. The question is whether the higher polynomials $i=1,2,\dots$ might rescue the conjecture.</p>
+
+<h2>4. Idea one: copies of an element push every $\underline{\mathsf H}^i$ toward the Chow polynomial</h2>
+
+<p>Add $p$ elements that are exact copies (parallel elements) of one existing element. The flats do not really change, so the
+space only picks up a harmless factor: $X$ becomes $X\times(\mathbb C^*)^p$. Each circle factor contributes $(1+wx)$, so
+$$\mathrm{HPoin}\big(\mathsf M^{(p)}\big)=(1+wx)^p\,\mathrm{HPoin}(\mathsf M),\qquad
+\underline{\mathsf H}^i_{\mathsf M^{(p)}}=\sum_{t}\binom{p}{t}\,\underline{\mathsf H}^{i-t}_{\mathsf M}.$$
+Divide by $\binom{p}{i}$ and let $p\to\infty$. Every term except $t=i$ fades, so
+$\underline{\mathsf H}^i_{\mathsf M^{(p)}}$ looks more and more like the Chow polynomial $\underline{\mathsf H}^0_{\mathsf M}$, dent included.</p>
+
+<div class="card">
+  <h3>Theorem 1</h3>
+  For every rank $r\ge 7$ and every $I$, there is one <em>connected</em> matroid of rank $r$ whose polynomials
+  $\underline{\mathsf H}^0,\dots,\underline{\mathsf H}^I$ all fail log-concavity, so all fail real-rootedness.
+  Recipe: take $\mathsf Y_{r,q}$ with a dented Chow polynomial and add many parallel copies.
+</div>
+
+<h2>5. Idea two: no copies allowed, so glue on a long line</h2>
+
+<p>A fair objection: parallel elements feel like cheating. Does the conjecture survive for <em>simple</em> matroids (no parallel elements)?
+No. Glue on $\mathsf U_{2,m}$, which is $m$ points on a line, with no two the same. We derive an exact formula for the polynomial of a
+direct sum (by building the space up from a product through a sequence of blow-ups, each adding a computable piece).
+For $\mathsf M\oplus\mathsf U_{2,m}$ it reads
+$$\mathrm{HPoin}(\mathsf M\oplus\mathsf U_{2,m})=\mathrm{HPoin}(\mathsf U_{2,m})\,\mathrm{HPoin}(\mathsf M\oplus\mathsf U_{1,1})
+\;+\;m\,x\,(1+wx)^{m-2}\,Q_{\mathsf M}(x,w).$$
+The factor $(1+wx)^{m-2}$ is the same mechanism as idea one in disguise: the line’s points act like copies <em>locally</em>, even though
+none are copies globally. As $m\to\infty$, every $\underline{\mathsf H}^i$ (suitably scaled) tends to a fixed limit polynomial that depends only
+on Chow polynomials of $\mathsf M$ with one or two free elements added. Choose $\mathsf M=\mathsf Y_{7,q}$, and the limit inherits the dent.</p>
+
+<div class="card">
+  <h3>Theorem 3</h3>
+  For every rank $r\ge 9$ and every $I$, there is a <em>simple</em> matroid of rank $r$ whose
+  $\underline{\mathsf H}^0,\dots,\underline{\mathsf H}^I$ all fail log-concavity. Concretely: $\mathsf Y_{7,q}\oplus\mathsf U_{2,m}$ with $q\ge 113$ and $m$ large.
+</div>
+
+<h2>6. The numbers</h2>
+
+<p>All values below are exact rational computations by <code>verify_formulas.py</code>, rounded to four places. Each column is the worst
+log-concavity ratio of a polynomial. Anything below <span style="color:var(--accent);font-weight:600">1</span> is a dent.</p>
+
+<figure>
+  <svg id="chart" viewBox="0 0 640 260" width="100%" role="img" aria-label="Log-concavity ratio versus q for three polynomials, with the threshold 1 marked"></svg>
+  <figcaption>The worst ratio versus $q$. The dashed line is the threshold. The Chow polynomial of $\mathsf Y_{7,q}$ dents from $q=97$. The limit polynomial
+  governing $i\ge1$ for the simple rank-9 example dents from $q=101$, and the one governing $i=0$ dents from $q=113$.</figcaption>
+</figure>
+
+<div class="scroll">
+<table>
+  <thead><tr><th>$q$</th><th>Chow of $\mathsf Y_{7,q}$</th><th>limit, $i=0$</th><th>limit, $i\ge 1$</th><th>what fails</th></tr></thead>
+  <tbody id="tbl"></tbody>
+</table>
+</div>
+
+<h2>7. What this does and doesn’t settle</h2>
+<ul>
+  <li><strong>Settled:</strong> Conjecture 1.5 is false for every $i\ge 0$. It fails for connected matroids in every rank $\ge 7$ and for simple matroids in every rank $\ge 9$.</li>
+  <li><strong>Open:</strong> rank $\le 6$ for $i\ge 1$, where these methods cannot see anything because Chow polynomials there are real-rooted.</li>
+  <li><strong>Open:</strong> simple matroids of rank $7$ and $8$ for $i\ge1$, and 3-connected simple counterexamples for $i\ge 1$.</li>
+</ul>
+
+<h2>8. Check it yourself</h2>
+<p>The verifier has no dependencies and runs in about two seconds. It recomputes small cases straight from the Koszul complex, which
+independently confirms the product and direct-sum formulas. It also reproduces the Bérczi–Coron–Eur–Li example to all 36 digits and recomputes every ratio in the table.</p>
+<pre style="background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px;overflow-x:auto"><code>git clone https://github.com/AltSlate-Labs/binder-vecchi-disproof
+cd binder-vecchi-disproof
+python3 verify_formulas.py</code></pre>
+
+<footer>
+  References: K. Binder &amp; L. Vecchi, <em>Augmented singular cohomology, uniform matroids, and real-rootedness</em>,
+  <a href="https://arxiv.org/abs/2609.15946">arXiv:2609.15946</a> ·
+  K. Binder, <em>The singular cohomology ring of a matroid</em>, <a href="https://arxiv.org/abs/2412.05732">arXiv:2412.05732</a> ·
+  G. Bérczi, B. Coron, C. Eur &amp; S. Li, <em>Chow and chain polynomials of matroids are not log-concave</em>,
+  <a href="https://arxiv.org/abs/2610.17135">arXiv:2610.17135</a>.<br><br>
+  AI assistants were used for exploration and drafting. See the disclosure in the paper. Every claimed identity and threshold is
+  checked by the exact verifier.
+</footer>
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+  // Schematic dent figure
+  var d = document.getElementById("dent");
+  function panel(x0, ys, dentIdx, title) {
+    var w = 260, h = 130, top = 40, n = ys.length;
+    var t = el("text", { x: x0, y: 22 }, d); t.textContent = title;
+    el("line", { x1: x0, y1: top + h, x2: x0 + w, y2: top + h, stroke: css("--rule") }, d);
+    var pts = ys.map(function (y, i) { return [x0 + 15 + i * (w - 30) / (n - 1), top + h - y * h]; });
+    if (dentIdx != null) {
+      var a = pts[dentIdx - 1], b = pts[dentIdx + 1];
+      el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: css("--muted"), "stroke-dasharray": "4 4" }, d);
+    }
+    el("polyline", { points: pts.map(function (p) { return p.join(","); }).join(" "), fill: "none", stroke: css("--bar"), "stroke-width": 1.5 }, d);
+    pts.forEach(function (p, i) {
+      el("circle", { cx: p[0], cy: p[1], r: 5, fill: i === dentIdx ? css("--accent") : css("--fg") }, d);
+      var l = el("text", { x: p[0] - 8, y: top + h + 18 }, d); l.textContent = "c" + i;
+    });
+  }
+  panel(20, [0.1, 0.55, 0.82, 0.95, 0.9, 0.7], null, "log-concave: bends down");
+  panel(360, [0.1, 0.55, 0.82, 0.62, 0.9, 0.7], 3, "a dent: c3 is below the line");
+
+  // Data (verify_formulas.py output, rounded)
+  var rows = [
+    [97, 0.8764, 1.3079, 1.0425, "connected rank 7 (with copies), all i"],
+    [101, 0.8090, 1.2118, 0.9652, "simple rank 9, every i ≥ 1"],
+    [109, 0.6955, 1.0487, 0.8343, "simple rank 9, every i ≥ 1"],
+    [113, 0.6476, 0.9793, 0.7786, "simple rank 9, all i ≥ 0"],
+    [127, 0.5135, 0.7835, 0.6219, "simple rank 9, all i ≥ 0"],
+    [251, 0.1321, 0.2091, 0.1648, "simple rank 9, all i ≥ 0"]
+  ];
+  var tb = document.getElementById("tbl");
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    r.forEach(function (v, j) {
+      var td = document.createElement("td");
+      td.textContent = typeof v === "number" && j > 0 ? v.toFixed(4) : v;
+      if (j > 0 && j < 4 && v < 1) td.className = "bad";
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+
+  // Line chart, log-x in q
+  var c = document.getElementById("chart");
+  var L = 50, R = 610, T = 20, B = 210;
+  var xmin = Math.log(95), xmax = Math.log(260), ymax = 1.4;
+  function X(q) { return L + (Math.log(q) - xmin) / (xmax - xmin) * (R - L); }
+  function Y(v) { return B - v / ymax * (B - T); }
+  [0, 0.5, 1, 1.4].forEach(function (v) {
+    var t = el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end" }, c); t.textContent = v;
+  });
+  rows.forEach(function (r) {
+    var t = el("text", { x: X(r[0]), y: B + 18, "text-anchor": "middle" }, c); t.textContent = r[0];
+  });
+  var qt = el("text", { x: (L + R) / 2, y: B + 38, "text-anchor": "middle" }, c); qt.textContent = "q (log scale)";
+  el("line", { x1: L, y1: B, x2: R, y2: B, stroke: css("--rule") }, c);
+  el("line", { x1: L, y1: Y(1), x2: R, y2: Y(1), stroke: css("--accent"), "stroke-dasharray": "5 4" }, c);
+  var thr = el("text", { x: R - 4, y: Y(1) - 6, "text-anchor": "end" }, c); thr.textContent = "dent below this line";
+  var series = [
+    { j: 1, name: "Chow of Y7,q", dash: "" },
+    { j: 2, name: "limit, i = 0", dash: "6 3" },
+    { j: 3, name: "limit, i ≥ 1", dash: "2 3" }
+  ];
+  series.forEach(function (s, k) {
+    var pts = rows.map(function (r) { return X(r[0]) + "," + Y(r[s.j]); }).join(" ");
+    el("polyline", { points: pts, fill: "none", stroke: css("--fg"), "stroke-width": 1.8, "stroke-dasharray": s.dash }, c);
+    rows.forEach(function (r) {
+      el("circle", { cx: X(r[0]), cy: Y(r[s.j]), r: 3, fill: r[s.j] < 1 ? css("--accent") : css("--fg") }, c);
+    });
+    var lx = R - 150, ly = T + 4 + k * 16;
+    el("line", { x1: lx, y1: ly, x2: lx + 24, y2: ly, stroke: css("--fg"), "stroke-width": 1.8, "stroke-dasharray": s.dash }, c);
+    var t = el("text", { x: lx + 30, y: ly + 4 }, c); t.textContent = s.name;
+  });
+})();
+</script>
+</body>
+</html>

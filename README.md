@@ -10,6 +10,8 @@ Dushyant Rajput · AltSlate Labs LLP
   <img alt="Verification" src="https://img.shields.io/badge/exact%20Koszul%20verifier-~2s%20pure%20Python-2e7d32?style=flat-square">
 </p>
 
+**Intuitive explainer:** <https://altslate-labs.github.io/binder-vecchi-disproof/>
+
 ## Summary
 
 Binder and Vecchi conjectured ([arXiv:2609.15946](https://arxiv.org/abs/2609.15946), Conjecture 1.5) that for every loopless matroid $\mathsf{M}$ of rank $r$ on $[n]$ and every $0 \le i \le n - r$, the $i$-th refined Hodge–Poincaré polynomial $\underline{\mathsf{H}}^i_{\mathsf{M}}(x)$ of the singular cohomology ring $H^\bullet(X_{\underline{\Sigma}_{\mathsf{M}}})$ has only real zeros.
@@ -37,4 +39,5 @@ verify_formulas.py                   self-contained exact Koszul & flag f-vector
 arxiv/                               LaTeX source for arXiv (main.tex, main.bbl, refs.bib, main.pdf)
 binder-vecchi-disproof-arxiv.tar.gz  ready-to-upload arXiv tarball
 ARXIV_SUBMISSION.md                  arXiv build & upload instructions
+docs/index.html                      intuitive explainer (GitHub Pages)
 ```
