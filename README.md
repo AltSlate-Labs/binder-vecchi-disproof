@@ -35,6 +35,16 @@ python3 verify_formulas.py
 
 Zero external dependencies; runs in ~2 seconds using exact rational Koszul homology and exact flag $f$-vector arithmetic.
 
+## Independent checks
+
+```bash
+python3 independent_checks.py   # a few minutes, pure Python
+```
+
+A second script, written separately from the verifier. It tests Theorem 2's general direct-sum recursion against Koszul homology on further small matroids (including non-uniform summands), tests the corrected $i \ge 1$ limit numerically, and checks the flag counts and the $q \ge 97$ threshold against Bérczi–Coron–Eur–Li.
+
+**Not machine-checked:** the reading of Binder's Theorem 9.2 as a typo (supported by his Theorem 8.2 and by the Koszul computations, but not confirmed by the author), and Remark 1, which is a sketch.
+
 ## Files
 
 ```

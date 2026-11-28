@@ -201,7 +201,7 @@ $ alpha_(sans(M)_q)({1, 2, 3}) = q^9 + O(q^8). $
 For every integer $r >= 7$ and every odd prime power $q$, define the rank-$r$ matroid
 $ sans(Y)_(r, q) := "Tr"_r (sans(M)_q plus.o sans(M)_q plus.o sans(U)_(1, 1)^(plus.o (r - 6))), $
 obtained by truncating the rank-$(r + 2)$ simple matroid $sans(M)_q plus.o sans(M)_q plus.o sans(U)_(1, 1)^(plus.o (r - 6))$
-twice to rank $r$. At $r = 7$, this is precisely the 3-connected matroid of @bcel2026, Theorem C(a).
+twice to rank $r$. At $r = 7$, this is precisely the 3-connected matroid of @bcel2026, Theorem C(1).
 
 #thm("Lemma 2 (Connected simple non-log-concave matroids in every rank r ≥ 7)")[
   For every integer $r >= 7$ and every odd prime power $q$, the matroid $sans(Y)_(r, q)$ is simple and
@@ -268,9 +268,11 @@ $s$-dimensional cone $tau = "cone"(rho_(F_1), dots, rho_(F_s))$. By @binder2026m
 Corollary A.10 (the quasi-isomorphism
 $K_bullet(QQ[Sigma]) plus.o plus.o.big_(k=1)^(s - 1) x_(rho_tau)^k K_bullet(QQ["St"(tau)]) attach(->, t: tilde) K_bullet(QQ[Sigma^*(tau)])$),
 each blow-up adds $sum_(k=1)^(s - 1) x^k = (x - x^s) \/ (1 - x)$ times the product Hodge–Poincaré polynomial
-of the star (note that the numerator in the statement of @binder2026matroid, Theorem 9.2 has a minor
-typographical $1 - x^s$ in place of $x - x^s$; its proof via Corollary A.10 yields $(x - x^s) \/ (1 - x)$,
-which equals $x$ when $s = 2$):
+of the star (the statement of @binder2026matroid, Theorem 9.2 has numerator $1 - x^s$, which we believe is a
+typographical slip for $x - x^s$: its proof via Corollary A.10 yields $(x - x^s) \/ (1 - x)$,
+which equals $x$ when $s = 2$; this agrees with the factor $(x - x^i) \/ (1 - x)$ in @binder2026matroid,
+Theorem 8.2, and with direct Koszul computation, where the factor $1 + x$ already fails for
+$sans(U)_(2, 3) plus.o sans(U)_(1, 1)$):
 $ P(sans(M), cal(H)) = P(sans(M), cal(G)) + (x - x^s) / (1 - x) (product_(t=1)^s P(sans(M)|_(F_t), cal(G)_(F_t))) P(sans(M) \/ Z, cal(G)^Z). $
 
 #proof[*(Proof of Theorem 2.)*
@@ -404,8 +406,10 @@ log-concavity at index $1$.
 
 = Remarks and Open Questions <sec-remarks>
 
-+ *Direct-sum transfer from arbitrary multichain-non-log-concave matroids.* Theorem 2 also combines directly
-  with the asymptotic machinery of @bcel2026, Proposition 2.6: for *any* simple loopless matroid $sans(M)$
++ *Direct-sum transfer from arbitrary multichain-non-log-concave matroids.* We expect Theorem 2 to combine
+  with the asymptotic machinery of @bcel2026, Proposition 2.6 as follows; that proposition is stated for
+  $sans(M)^(plus.o N)$, and we have not written out its extension to
+  $sans(M)^(plus.o N) plus.o sans(U)_(1, 1)^(plus.o s)$, so this remark is a sketch. For *any* simple loopless matroid $sans(M)$
   satisfying $Z_sans(M)(j)^2 < Z_sans(M)(j - 1) Z_sans(M)(j + 1)$ for some $j >= 3$ (e.g., any of the four
   families in @bcel2026, Theorem B), taking $sans(P)_(N, s) := sans(M)^(plus.o N) plus.o sans(U)_(1, 1)^(plus.o s)$
   gives $[x^k](x Q_(sans(P)_(N, s))) ~ [x^k](x L_(sans(P)_(N, s))) ~ 1 / 2 k (k + 1)^(s + 1) Z_sans(M)(k + 1)^N$
@@ -429,7 +433,8 @@ log-concavity at index $1$.
   3-connected simple counterexamples for $i >= 1$ remains open.
 
 *Tool and Computational Disclosure.* Exploratory calculations, literature cross-checks, and manuscript
-preparation used AI coding and reasoning assistants (Gemini 4 Neon and Claude). The $i >= 1$ limit in Theorem 2
+preparation used AI coding and reasoning assistants (Gemini 4 Neon and Claude). A second script, `independent_checks.py`, tests the general recursion of
+Theorem 2 against Koszul homology on further small matroids and checks the cited flag counts against @bcel2026. The $i >= 1$ limit in Theorem 2
 was corrected after an external review of an earlier draft; the proofs were rechecked afterwards, and all finite Koszul homology and flag $f$-vector checks are
 reproduced by the standalone exact-arithmetic script `verify_formulas.py`.
 
